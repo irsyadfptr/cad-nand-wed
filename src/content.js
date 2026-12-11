@@ -9,7 +9,7 @@ export const CAD_WHATSAPP = '';
 export const names = { her: 'Nand', him: 'Cad' };
 
 export const hero = {
-    cutout: 'cutouts/laugh.webp',
+    cutout: 'cutouts/hero-cartoon.webp',
     kicker: 'Happy third anniversary',
     line: 'Three years, one wedding, a thousand inside jokes and far too many cat videos sent at 2am.', // TODO: tweak
 };
@@ -19,19 +19,19 @@ export const cats = [
     {
         name: 'Nand',
         tone: 'red',
-        photo: 'photos/arcade.jpg',
-        alt: 'Nand laughing behind her hand, holding a 150-ticket arcade roll',
+        photo: 'photos/nand-medal.jpg',
+        alt: 'Nand smiling proudly holding her Guardian Run 10K finisher medal',
         breed: 'Rare laughing cat',
-        likes: 'Pizza, arcade jackpots, winning every argument about dinner.',
+        likes: '10K finisher medals, pizza, arcade jackpots, winning every argument about dinner.',
         dislikes: 'Being hungry. Being told "five more minutes".',
     },
     {
         name: 'Cad',
         tone: 'ink',
-        photo: 'photos/cad.jpg',
-        alt: 'Cad sitting on the floor, smiling at the camera',
+        photo: 'photos/cad-medal.jpg',
+        alt: 'Cad at GBK Stadium holding his 10K finisher medal in a Buff Cat t-shirt',
         breed: 'Domestic goofball',
-        likes: 'Nand. Telling the same joke twice. Holding bouquets slightly wrong.',
+        likes: 'Nand. Running 10Ks in a Buff Cat shirt. Telling the same joke twice.',
         dislikes: 'Losing to Nand at the arcade. Which is always.',
     },
 ];
@@ -59,16 +59,16 @@ export const chapters = [
         date: '2024 — 2025',
         title: 'Arcades, comedy shows & 2am cat videos',
         text: '150-ticket jackpots, crashing a wedding on Whole Cake Island, stand-up nights, and far too many pizza dinners.',
-        photo: 'photos/onepiece.jpg',
-        alt: 'Posing together at the One Piece exhibition',
+        photo: 'photos/arcade.jpg',
+        alt: 'Nand laughing behind her hand, holding a 150-ticket arcade roll',
     },
     {
         tag: 'Chapter 03',
         date: '25 December 2026',
-        title: 'Three years & still my favourite',
-        text: 'Same window light, same silly grin, and a thousand ordinary mornings I would never trade for anything.',
-        photo: 'photos/curtain.jpg',
-        alt: 'Us facing each other in front of a sheer curtain',
+        title: '10K medals, Solo trips & year three',
+        text: 'GBK finish lines, Solo soto mornings, glowing flower rooms, and a thousand ordinary days I would never trade.',
+        photo: 'photos/gbk-run.jpg',
+        alt: 'Cad biting his 10K medal while hugging Nand at GBK Stadium',
     },
 ];
 
@@ -78,7 +78,7 @@ export const trailLog = {
     intro: 'Two cats who traded lazy Sundays for early alarms, sweaty high-fives, and post-run iced coffee.',
     art: 'art/running-cats.webp',
     artAlt: 'Two cute cats jogging together along a sunlit mountain trail',
-    routeTitle: 'Blitar → Every Trail Ahead',
+    routeTitle: 'Blitar → GBK 10K → Every Trail Ahead',
     stats: [
         { label: 'Activity', value: 'Runs & Trails' },
         { label: 'Avg Pace', value: 'Coffee Speed' },
@@ -97,16 +97,22 @@ export const trailLog = {
 export const moments = [
     { img: 'photos/walk.jpg', caption: 'Griya Joglo, 25 December 2023. Married, and still giggling.', alt: 'Walking hand in hand in white, looking back over our shoulders' },
     { img: 'photos/stairs.jpg', caption: 'The bouquet. She laughed so hard he nearly dropped it.', alt: 'Cad handing Nand a white bouquet on the stairs while she laughs' },
-    { img: 'photos/graduation.jpg', caption: 'Before everything: snacks, flowers and one very obvious crush.', alt: 'Us at graduation behind a table of gifts and flowers' },
+    { img: 'photos/gbk-run.jpg', caption: 'GBK Stadium 10K. Medal tested for real gold immediately.', alt: 'Cad biting his 10K medal while hugging Nand at GBK Stadium' },
     { img: 'photos/onepiece.jpg', caption: 'Crashed a wedding on Whole Cake Island. Ours went better.', alt: 'Posing in front of the Sanji and Pudding wedding cut-out' },
     { img: 'photos/hug.jpg', caption: 'The longest hug of the whole day.', alt: 'A long hug after the akad' },
-    { img: 'photos/goat.jpg', caption: 'We paid to watch stand-up. We do it for free at home.', alt: 'Selfie at the GOAT stand-up show' },
+    { img: 'photos/solo-soto.jpg', caption: 'Soto Triwindu, Solo. Worth every early morning.', alt: 'Smiling together outside Soto Triwindu in Solo' },
     { img: 'photos/toss.jpg', caption: 'Bouquet toss. Everyone wanted it very badly.', alt: 'Nand throwing the bouquet while friends reach for it' },
     { img: 'photos/kitchen.jpg', caption: 'Two cups, one croissant, zero intention of sharing.', alt: 'Nand smiling over a cup of coffee across the table' },
-    { img: 'photos/ringhands.jpg', caption: 'Two rings and one very nervous groom.', alt: 'Our hands with wedding rings over the lace dress' },
+    { img: 'photos/graduation.jpg', caption: 'Before everything: snacks, flowers and one very obvious crush.', alt: 'Us at graduation behind a table of gifts and flowers' },
+    { img: 'photos/solo-kauman.jpg', caption: 'Kauman, Surakarta. Matching outfits, same silly grins.', alt: 'Selfie in front of the Kauman Surakarta cotton banner' },
+    { img: 'photos/flower-lights.jpg', caption: 'A whole room of glowing flowers, still only looking at you.', alt: 'Smiling together surrounded by glowing yellow floral projections' },
+    { img: 'photos/goat.jpg', caption: 'We paid to watch stand-up. We do it for free at home.', alt: 'Selfie at the GOAT stand-up show' },
+    { img: 'photos/garden-laugh.jpg', caption: 'Caught mid-laugh under the garden vines.', alt: 'Nand laughing while checking her phone under a leafy pergola' },
     { img: 'photos/holdhands.jpg', caption: 'The quiet bits are my favourite bits.', alt: 'Our hands held across a window seat with white lilies' },
-    { img: 'photos/doorway.jpg', caption: 'Just us, in a doorway, for one second.', alt: 'Our silhouettes, foreheads touching, in a bright doorway' },
+    { img: 'photos/ringhands.jpg', caption: 'Two rings and one very nervous groom.', alt: 'Our hands with wedding rings over the lace dress' },
     { img: 'photos/curtain.jpg', caption: 'Year three. Same window light, same silly grin.', alt: 'Us facing each other in front of a sheer curtain' },
+    { img: 'photos/doorway.jpg', caption: 'Just us, in a doorway, for one second.', alt: 'Our silhouettes, foreheads touching, in a bright doorway' },
+    { img: 'photos/pine-trail.jpg', caption: 'Pine trees, wildflowers, and my favourite trail buddy.', alt: 'Nand walking along a sunny pine trail with orange wildflowers' },
 ];
 
 // "Cat-astrophes": the bloopers.
