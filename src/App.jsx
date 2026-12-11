@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { WEDDING_DATE, names, hero, quiz, letter, film } from './content';
 import { PeekingCat, SittingCat, SleepingCat, Rosette, Sparkle, PawTrail, Fish, Yarn } from './Ornaments';
-import { MeetTheCats, Moments, Catastrophes, Numbers, CatWalk, Finale } from './Sections';
+import { MeetTheCats, StoryTimeline, Moments, Catastrophes, Numbers, CatWalk, Finale, Lightbox } from './Sections';
+import PasscodeGate from './PasscodeGate';
+import PaperShader from './PaperShader';
 import useParallax from './useParallax';
 
 const DAY = 86400000;
@@ -54,9 +56,9 @@ function Hero() {
     return (
         <header className="hero">
             <div className="scene">
-                <div className="scene-glow" data-speed="0.1" aria-hidden="true" />
-                <p className="scene-tag" data-speed="0.2">{hero.kicker}</p>
-                <h1 className="scene-type" data-speed="0.32">
+                <div className="scene-glow" data-speed="0.08" aria-hidden="true" />
+                <p className="scene-tag" data-speed="0.14">{hero.kicker}</p>
+                <h1 className="scene-type" data-speed="0.22">
                     <span className="name">
                         {names.her}
                         <SittingCat tone="red" className="name-cat" />
@@ -68,15 +70,15 @@ function Hero() {
                     </span>
                 </h1>
 
-                <Sparkle className="s1" data-speed="-0.5" />
-                <Sparkle className="s2" data-speed="-0.25" />
-                <Sparkle className="s3" data-speed="-0.6" />
-                <Sparkle className="s4" data-speed="0.2" />
-                <div className="float f1" data-speed="-0.45"><Fish /></div>
-                <div className="float f2" data-speed="-0.7"><Yarn /></div>
-                <div className="float f3" data-speed="-0.3"><Rosette /></div>
+                <Sparkle className="s1" data-speed="-0.3" />
+                <Sparkle className="s2" data-speed="-0.2" />
+                <Sparkle className="s3" data-speed="-0.35" />
+                <Sparkle className="s4" data-speed="0.15" />
+                <div className="float f1" data-speed="-0.28"><Fish /></div>
+                <div className="float f2" data-speed="-0.35"><Yarn /></div>
+                <div className="float f3" data-speed="0.12"><Rosette /></div>
 
-                <img className="scene-couple" src={hero.cutout} alt={`${names.her} and ${names.him} laughing together`} data-speed="0.06" />
+                <img className="scene-couple" src={hero.cutout} alt={`${names.her} and ${names.him} laughing together`} data-speed="0.05" />
             </div>
 
             <article className="ticket hero-ticket">
@@ -121,8 +123,8 @@ function Hero() {
     );
 }
 
-function FeedTheCats({ onOpen, opened }) {
-    const [step, setStep] = useState(0);
+function FeedTheCats({ onOpen, onReplay, opened }) {
+    const [step, setStep] = useState(opened ? quiz.length : 0);
     const [wrong, setWrong] = useState(null);
     const [splash, setSplash] = useState(0);
     const done = step >= quiz.length;
@@ -135,6 +137,13 @@ function FeedTheCats({ onOpen, opened }) {
         } else {
             setWrong(i);
         }
+    };
+
+    const replay = () => {
+        setStep(0);
+        setWrong(null);
+        setSplash(0);
+        onReplay();
     };
 
     const current = quiz[step];
@@ -196,9 +205,13 @@ function FeedTheCats({ onOpen, opened }) {
                 ) : (
                     <div className="question done">
                         <p className="question-text">Five fish. The cats are full and you know us by heart.</p>
-                        {!opened && (
+                        {!opened ? (
                             <button type="button" className="redeem" onClick={onOpen}>
                                 Open your letter
+                            </button>
+                        ) : (
+                            <button type="button" className="replay-btn" onClick={replay}>
+                                Replay quiz
                             </button>
                         )}
                     </div>
@@ -208,11 +221,11 @@ function FeedTheCats({ onOpen, opened }) {
     );
 }
 
-function Letter({ open }) {
+function Letter({ open, shouldScroll }) {
     const ref = useRef(null);
     useEffect(() => {
-        if (open) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, [open]);
+        if (open && shouldScroll) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, [open, shouldScroll]);
 
     return (
         <section ref={ref} className={`letter-section ${open ? 'is-open' : ''}`} aria-labelledby="letter-title">
@@ -239,7 +252,7 @@ function Letter({ open }) {
     );
 }
 
-function Film() {
+function Film({ onVideoPlay }) {
     const [src, setSrc] = useState(null);
     useEffect(() => {
         const isVideo = (url) =>
@@ -256,7 +269,7 @@ function Film() {
             </h2>
             <div className="screen">
                 {src ? (
-                    <video src={src} poster={film.poster} controls playsInline preload="metadata" />
+                    <video src={src} poster={film.poster} controls playsInline preload="metadata" onPlay={onVideoPlay} />
                 ) : (
                     <div className="screen-empty" style={{ backgroundImage: `url(${film.poster})` }}>
                         <p>{src === null ? 'Loading the film' : 'Still in the edit. Showing soon.'}</p>
@@ -267,7 +280,26 @@ function Film() {
     );
 }
 
-function MusicToggle() {
+function MusicToggle({ playing, onToggle }) {
+    return (
+        <button type="button" className={`music ${playing ? 'is-playing' : ''}`} onClick={onToggle} aria-pressed={playing}>
+            <span className="music-dot" aria-hidden="true" />
+            {playing ? 'Pause our song' : 'Play our song'}
+        </button>
+    );
+}
+
+function AnniversaryPage() {
+    const [opened, setOpened] = useState(() => {
+        try {
+            return localStorage.getItem('nand-cad-letter-opened') === '1';
+        } catch {
+            return false;
+        }
+    });
+    const [justOpened, setJustOpened] = useState(false);
+    const [lightbox, setLightbox] = useState({ items: [], index: null });
+
     const audio = useMemo(() => {
         const a = new Audio('bg-music.mp3');
         a.loop = true;
@@ -276,24 +308,42 @@ function MusicToggle() {
     const [playing, setPlaying] = useState(false);
     useEffect(() => () => audio.pause(), [audio]);
 
-    const toggle = () => {
-        if (playing) audio.pause();
-        else audio.play().catch(() => {});
-        setPlaying(!playing);
+    const toggleMusic = () => {
+        if (playing) {
+            audio.pause();
+            setPlaying(false);
+        } else {
+            audio.play().catch(() => {});
+            setPlaying(true);
+        }
     };
 
-    return (
-        <button type="button" className={`music ${playing ? 'is-playing' : ''}`} onClick={toggle} aria-pressed={playing}>
-            <span className="music-dot" aria-hidden="true" />
-            {playing ? 'Pause our song' : 'Play our song'}
-        </button>
-    );
-}
+    const pauseMusic = () => {
+        if (playing) {
+            audio.pause();
+            setPlaying(false);
+        }
+    };
 
-export default function App() {
-    const [opened, setOpened] = useState(false);
+    const handleOpenLetter = () => {
+        setOpened(true);
+        setJustOpened(true);
+        try {
+            localStorage.setItem('nand-cad-letter-opened', '1');
+        } catch {}
+    };
+
+    const handleReplayQuiz = () => {
+        setOpened(false);
+        setJustOpened(false);
+        try {
+            localStorage.removeItem('nand-cad-letter-opened');
+        } catch {}
+    };
+
     const days = anniversaryInfo(new Date()).daysTogether;
     useParallax();
+
     return (
         <>
             <Hero />
@@ -302,18 +352,50 @@ export default function App() {
                     <MeetTheCats />
                 </div>
                 <CatWalk tone="red" />
-                <Moments />
-                <Catastrophes />
+                <StoryTimeline />
+                <PawTrail />
+                <Moments onOpenPhoto={(items, index) => setLightbox({ items, index })} />
+                <Catastrophes onOpenPhoto={(items, index) => setLightbox({ items, index })} />
                 <CatWalk reverse />
                 <Numbers days={days} />
                 <PawTrail />
-                <FeedTheCats onOpen={() => setOpened(true)} opened={opened} />
-                <Letter open={opened} />
+                <FeedTheCats onOpen={handleOpenLetter} onReplay={handleReplayQuiz} opened={opened} />
+                <Letter open={opened} shouldScroll={justOpened} />
                 <PawTrail className="trail-right" />
-                <Film />
+                <Film onVideoPlay={pauseMusic} />
             </main>
             <Finale her={names.her} him={names.him} />
-            <MusicToggle />
+            <MusicToggle playing={playing} onToggle={toggleMusic} />
+            <Lightbox
+                items={lightbox.items}
+                index={lightbox.index}
+                onClose={() => setLightbox({ items: [], index: null })}
+                onNav={(index) => setLightbox((prev) => ({ ...prev, index }))}
+            />
+        </>
+    );
+}
+
+export default function App() {
+    const [unlocked, setUnlocked] = useState(() => {
+        try {
+            return sessionStorage.getItem('nand-cad-unlocked') === '1';
+        } catch {
+            return false;
+        }
+    });
+
+    const handleUnlock = () => {
+        setUnlocked(true);
+        try {
+            sessionStorage.setItem('nand-cad-unlocked', '1');
+        } catch {}
+    };
+
+    return (
+        <>
+            <PaperShader />
+            {unlocked ? <AnniversaryPage /> : <PasscodeGate onUnlock={handleUnlock} />}
         </>
     );
 }

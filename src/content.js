@@ -32,6 +32,42 @@ export const cats = [
     },
 ];
 
+// "Three chapters": the timeline of how we got here.
+export const chapters = [
+    {
+        tag: 'Prologue',
+        date: 'Before 2023',
+        title: 'Snacks, flowers & one obvious crush',
+        text: 'Graduation photos, long chats, and the moment we realised we laughed at the exact same ridiculous things.',
+        photo: 'photos/graduation.jpg',
+        alt: 'Us at graduation behind a table of gifts and flowers',
+    },
+    {
+        tag: 'Chapter 01',
+        date: '25 December 2023',
+        title: 'One breath in Blitar',
+        text: 'Griya Joglo. Two rings, one very nervous groom, the longest hug of the day, and a bouquet she almost made me drop.',
+        photo: 'photos/walk.jpg',
+        alt: 'Walking hand in hand in white at Griya Joglo',
+    },
+    {
+        tag: 'Chapter 02',
+        date: '2024 — 2025',
+        title: 'Arcades, comedy shows & 2am cat videos',
+        text: '150-ticket jackpots, crashing a wedding on Whole Cake Island, stand-up nights, and far too many pizza dinners.',
+        photo: 'photos/onepiece.jpg',
+        alt: 'Posing together at the One Piece exhibition',
+    },
+    {
+        tag: 'Chapter 03',
+        date: '25 December 2026',
+        title: 'Three years & still my favourite',
+        text: 'Same window light, same silly grin, and a thousand ordinary mornings I would never trade for anything.',
+        photo: 'photos/curtain.jpg',
+        alt: 'Us facing each other in front of a sheer curtain',
+    },
+];
+
 // "Purr-fect moments": the gallery. Funny and sweet, in no particular order.
 export const moments = [
     { img: 'photos/walk.jpg', caption: 'Griya Joglo, 25 December 2023. Married, and still giggling.', alt: 'Walking hand in hand in white, looking back over our shoulders' },
