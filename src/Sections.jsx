@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { cats, chapters, moments, bloopers, findNand, numbers } from './content';
+import { cats, chapters, trailLog, moments, bloopers, findNand, numbers } from './content';
 import { CatFace, PeekingCat, SittingCat, WalkingCat, Paw, Sparkle, Yarn } from './Ornaments';
+import { burst } from './confetti';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,7 +31,7 @@ export function Tilt({ className = '', children, max = 10 }) {
     );
 }
 
-// Reusable tap-to-zoom Polaroid Lightbox.
+// Reusable tap-to-zoom Polaroid Lightbox with clean top-bar close button.
 export function Lightbox({ items, index, onClose, onNav }) {
     useEffect(() => {
         if (index === null) return;
@@ -49,9 +50,14 @@ export function Lightbox({ items, index, onClose, onNav }) {
     return (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={item.caption} onClick={onClose}>
             <div className="lightbox-card" onClick={(e) => e.stopPropagation()}>
-                <button type="button" className="lightbox-close" onClick={onClose} aria-label="Close photo">
-                    &times;
-                </button>
+                <div className="lightbox-top">
+                    <span className="lightbox-count">
+                        {index + 1} / {items.length}
+                    </span>
+                    <button type="button" className="lightbox-close" onClick={onClose} aria-label="Close photo">
+                        &times;
+                    </button>
+                </div>
                 <img src={item.img} alt={item.alt} />
                 <div className="lightbox-foot">
                     <p>{item.caption}</p>
@@ -59,9 +65,6 @@ export function Lightbox({ items, index, onClose, onNav }) {
                         <button type="button" onClick={() => onNav((index - 1 + items.length) % items.length)} aria-label="Previous photo">
                             &larr;
                         </button>
-                        <span>
-                            {index + 1} / {items.length}
-                        </span>
                         <button type="button" onClick={() => onNav((index + 1) % items.length)} aria-label="Next photo">
                             &rarr;
                         </button>
@@ -102,8 +105,30 @@ export function CatWalk({ tone = 'ink', reverse = false }) {
 }
 
 export function MeetTheCats() {
+    const ref = useRef(null);
+    useLayoutEffect(() => {
+        if (reduced()) return;
+        const ctx = gsap.context(() => {
+            gsap.from('.cat-card', {
+                y: 32,
+                opacity: 0,
+                scale: 0.96,
+                duration: 0.7,
+                stagger: 0.16,
+                ease: 'back.out(1.3)',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                    trigger: ref.current,
+                    start: 'top 80%',
+                    once: true,
+                },
+            });
+        }, ref);
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section className="meet" aria-labelledby="meet-title">
+        <section ref={ref} className="meet" aria-labelledby="meet-title">
             <h2 id="meet-title" className="section-title">
                 Meet the cats
             </h2>
@@ -136,7 +161,7 @@ export function MeetTheCats() {
     );
 }
 
-// New section: editorial 3-year chapter timeline with GSAP scroll reveals.
+// Editorial 3-year chapter timeline with GSAP scroll reveals.
 export function StoryTimeline() {
     const ref = useRef(null);
     useLayoutEffect(() => {
@@ -148,6 +173,7 @@ export function StoryTimeline() {
                 duration: 0.75,
                 stagger: 0.14,
                 ease: 'power3.out',
+                clearProps: 'transform,opacity',
                 scrollTrigger: {
                     trigger: ref.current,
                     start: 'top 78%',
@@ -181,6 +207,139 @@ export function StoryTimeline() {
                     </li>
                 ))}
             </ol>
+        </section>
+    );
+}
+
+// New section: Run & Trail Log (Strava-meets-scrapbook with scroll-drawn topographic route + Kudos burst).
+export function RunTrailLog() {
+    const ref = useRef(null);
+    const routeRef = useRef(null);
+    const [kudos, setKudos] = useState(3);
+    const [given, setGiven] = useState(false);
+
+    useLayoutEffect(() => {
+        if (reduced()) return;
+        const path = routeRef.current;
+        if (!path) return;
+        const len = path.getTotalLength();
+        gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
+
+        const ctx = gsap.context(() => {
+            gsap.to(path, {
+                strokeDashoffset: 0,
+                duration: 1.5,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: ref.current,
+                    start: 'top 76%',
+                    once: true,
+                },
+            });
+            gsap.from('.trail-stat', {
+                y: 18,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.09,
+                ease: 'back.out(1.4)',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                    trigger: ref.current,
+                    start: 'top 74%',
+                    once: true,
+                },
+            });
+        }, ref);
+        return () => ctx.revert();
+    }, []);
+
+    const giveKudos = (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        setKudos((k) => k + 1);
+        setGiven(true);
+        burst({
+            x: (r.left + r.width / 2) / window.innerWidth,
+            y: (r.top + r.height / 2) / window.innerHeight,
+            count: 28,
+            hearts: true,
+        });
+    };
+
+    return (
+        <section ref={ref} className="trail" aria-labelledby="trail-title">
+            <h2 id="trail-title" className="section-title">
+                {trailLog.title}
+            </h2>
+            <p className="section-intro">{trailLog.intro}</p>
+
+            <div className="trail-card">
+                <svg className="trail-topo" viewBox="0 0 600 400" aria-hidden="true">
+                    <path d="M-40 120 Q 150 40, 310 140 T 640 110" />
+                    <path d="M-40 200 Q 170 110, 330 210 T 640 180" />
+                    <path d="M-40 280 Q 180 210, 340 290 T 640 260" />
+                </svg>
+
+                <div className="trail-grid">
+                    <figure className="trail-art-frame">
+                        <img src={trailLog.art} alt={trailLog.artAlt} loading="lazy" />
+                        <figcaption>Morning miles &amp; summit smiles &middot; Team Nand &amp; Cad</figcaption>
+                    </figure>
+
+                    <div className="trail-info">
+                        <div className="trail-head">
+                            <p className="ticket-kind">Run &amp; Trek Club &middot; Est. 2023</p>
+                            <h3>{trailLog.routeTitle}</h3>
+                        </div>
+
+                        <div className="trail-map">
+                            <svg className="trail-svg" viewBox="0 0 400 110" aria-hidden="true">
+                                <path
+                                    className="trail-track"
+                                    d="M 24 82 C 85 82, 95 34, 150 42 C 205 50, 215 86, 265 62 C 315 38, 330 26, 376 30"
+                                />
+                                <path
+                                    ref={routeRef}
+                                    className="trail-route"
+                                    d="M 24 82 C 85 82, 95 34, 150 42 C 205 50, 215 86, 265 62 C 315 38, 330 26, 376 30"
+                                />
+                                <circle className="trail-pin" cx="24" cy="82" r="6" />
+                                <circle className="trail-pin" cx="150" cy="42" r="6" />
+                                <circle className="trail-pin" cx="265" cy="62" r="6" />
+                                <circle className="trail-pin is-finish" cx="376" cy="30" r="7" />
+                            </svg>
+
+                            <ul className="trail-checkpoints">
+                                {trailLog.checkpoints.map((cp) => (
+                                    <li key={cp.km}>
+                                        <strong>{cp.km}</strong>
+                                        <span>{cp.label}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div className="trail-stats">
+                            {trailLog.stats.map((st) => (
+                                <div key={st.label} className="trail-stat">
+                                    <span className="trail-stat-label">{st.label}</span>
+                                    <strong className="trail-stat-val">{st.value}</strong>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="trail-foot">
+                            <button type="button" className={`kudos-btn ${given ? 'is-given' : ''}`} onClick={giveKudos}>
+                                <svg viewBox="0 0 24 22" aria-hidden="true">
+                                    <path d="M12 21 C 4 14 0 10 0 6 A6 6 0 0 1 12 4 A6 6 0 0 1 24 6 C24 10 20 14 12 21Z" />
+                                </svg>
+                                Give Kudos
+                                <span className="kudos-count">{kudos}</span>
+                            </button>
+                            <span className="trail-note">Next summit awaiting your vote below</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
     );
 }
@@ -250,8 +409,17 @@ function FindNand() {
         const x = (e.clientX - r.left) / r.width;
         const y = (e.clientY - r.top) / r.height;
         const d = Math.hypot((x - findNand.x) * (r.width / r.height), y - findNand.y);
-        if (d < findNand.radius) setState((s) => ({ ...s, found: true, mark: null }));
-        else setState((s) => ({ ...s, misses: s.misses + 1, mark: { x, y } }));
+        if (d < findNand.radius) {
+            setState((s) => ({ ...s, found: true, mark: null }));
+            burst({
+                x: (r.left + r.width * findNand.x) / window.innerWidth,
+                y: (r.top + r.height * findNand.y) / window.innerHeight,
+                count: 55,
+                hearts: true,
+            });
+        } else {
+            setState((s) => ({ ...s, misses: s.misses + 1, mark: { x, y } }));
+        }
     };
     const hints = ['Not there. Try again.', 'Warmer. Look for glasses.', 'She is behind the tiny houses, on the right.'];
     return (
@@ -296,9 +464,31 @@ export function Catastrophes({ onOpenPhoto }) {
 }
 
 export function Numbers({ days }) {
+    const ref = useRef(null);
     const all = [{ value: days.toLocaleString('en-GB'), label: 'days married, and counting', live: true }, ...numbers];
+
+    useLayoutEffect(() => {
+        if (reduced()) return;
+        const ctx = gsap.context(() => {
+            gsap.from('.number-list li', {
+                y: 24,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.08,
+                ease: 'back.out(1.3)',
+                clearProps: 'transform,opacity',
+                scrollTrigger: {
+                    trigger: ref.current,
+                    start: 'top 82%',
+                    once: true,
+                },
+            });
+        }, ref);
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section className="numbers" aria-labelledby="numbers-title">
+        <section ref={ref} className="numbers" aria-labelledby="numbers-title">
             <h2 id="numbers-title" className="section-title">
                 Three years in numbers
             </h2>

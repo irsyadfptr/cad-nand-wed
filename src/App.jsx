@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { WEDDING_DATE, names, hero, quiz, letter, film } from './content';
-import { PeekingCat, SittingCat, SleepingCat, Rosette, Sparkle, PawTrail, Fish, Yarn } from './Ornaments';
-import { MeetTheCats, StoryTimeline, Moments, Catastrophes, Numbers, CatWalk, Finale, Lightbox } from './Sections';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { WEDDING_DATE, CAD_WHATSAPP, names, hero, quiz, prizes, giftNote, film } from './content';
+import { PeekingCat, SittingCat, Rosette, Sparkle, PawTrail, Fish, Yarn } from './Ornaments';
+import { MeetTheCats, StoryTimeline, RunTrailLog, Moments, Catastrophes, Numbers, CatWalk, Finale, Lightbox, Tilt } from './Sections';
 import PasscodeGate from './PasscodeGate';
 import PaperShader from './PaperShader';
+import { burst } from './confetti';
 import useParallax from './useParallax';
 
 const DAY = 86400000;
@@ -56,9 +58,9 @@ function Hero() {
     return (
         <header className="hero">
             <div className="scene">
-                <div className="scene-glow" data-speed="0.08" aria-hidden="true" />
-                <p className="scene-tag" data-speed="0.14">{hero.kicker}</p>
-                <h1 className="scene-type" data-speed="0.22">
+                <div className="scene-glow" data-speed="0.06" aria-hidden="true" />
+                <p className="scene-tag" data-speed="0.1">{hero.kicker}</p>
+                <h1 className="scene-type" data-speed="0.16">
                     <span className="name">
                         {names.her}
                         <SittingCat tone="red" className="name-cat" />
@@ -70,15 +72,15 @@ function Hero() {
                     </span>
                 </h1>
 
-                <Sparkle className="s1" data-speed="-0.3" />
-                <Sparkle className="s2" data-speed="-0.2" />
-                <Sparkle className="s3" data-speed="-0.35" />
-                <Sparkle className="s4" data-speed="0.15" />
-                <div className="float f1" data-speed="-0.28"><Fish /></div>
-                <div className="float f2" data-speed="-0.35"><Yarn /></div>
-                <div className="float f3" data-speed="0.12"><Rosette /></div>
+                <Sparkle className="s1" data-speed="0.06" />
+                <Sparkle className="s2" data-speed="-0.1" />
+                <Sparkle className="s3" data-speed="-0.12" />
+                <Sparkle className="s4" data-speed="0.08" />
+                <div className="float f1" data-speed="-0.14"><Fish /></div>
+                <div className="float f2" data-speed="-0.08"><Yarn /></div>
+                <div className="float f3" data-speed="0.06"><Rosette /></div>
 
-                <img className="scene-couple" src={hero.cutout} alt={`${names.her} and ${names.him} laughing together`} data-speed="0.05" />
+                <img className="scene-couple" src={hero.cutout} alt={`${names.her} and ${names.him} laughing together`} data-speed="0.04" />
             </div>
 
             <article className="ticket hero-ticket">
@@ -146,6 +148,17 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
         onReplay();
     };
 
+    const handleUnlockPrize = (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        burst({
+            x: (r.left + r.width / 2) / window.innerWidth,
+            y: (r.top + r.height / 2) / window.innerHeight,
+            count: 60,
+            hearts: true,
+        });
+        onOpen();
+    };
+
     const current = quiz[step];
     const mood = done ? 'Full and very happy' : step >= 3 ? 'Purring' : step >= 1 ? 'Interested' : 'Hungry';
 
@@ -154,7 +167,7 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
             <h2 id="feed-title" className="section-title">
                 Feed the cats
             </h2>
-            <p className="section-intro">Every right answer drops a fish in the bowl. Five fish and the cats will hand over your letter.</p>
+            <p className="section-intro">Every right answer drops a fish in the bowl. Five fish and the cats will unlock your anniversary prize.</p>
 
             <div className="feeder">
                 <div className="feeder-stage" aria-live="polite">
@@ -206,8 +219,8 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
                     <div className="question done">
                         <p className="question-text">Five fish. The cats are full and you know us by heart.</p>
                         {!opened ? (
-                            <button type="button" className="redeem" onClick={onOpen}>
-                                Open your letter
+                            <button type="button" className="redeem" onClick={handleUnlockPrize}>
+                                Unlock your prize
                             </button>
                         ) : (
                             <button type="button" className="replay-btn" onClick={replay}>
@@ -221,31 +234,137 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
     );
 }
 
-function Letter({ open, shouldScroll }) {
+function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
     const ref = useRef(null);
+    const [pendingId, setPendingId] = useState(null);
+
     useEffect(() => {
         if (open && shouldScroll) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, [open, shouldScroll]);
 
+    const claimedPrize = prizes.find((p) => p.id === claimedId) || null;
+    const pendingPrize = prizes.find((p) => p.id === pendingId) || null;
+
+    const confirmClaim = (e) => {
+        if (!pendingPrize) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        burst({
+            x: (r.left + r.width / 2) / window.innerWidth,
+            y: (r.top + r.height / 2) / window.innerHeight,
+            count: 100,
+            hearts: true,
+        });
+        onClaim(pendingPrize.id);
+        setPendingId(null);
+    };
+
+    const waMessage = claimedPrize
+        ? `Happy 3rd anniversary Cad!! 🐱❤️ I fed the cats 5 fish and I'm claiming my anniversary gift: ${claimedPrize.title}! (Voucher #2512-03 🎁✨)`
+        : '';
+    const waUrl = CAD_WHATSAPP
+        ? `https://wa.me/${CAD_WHATSAPP}?text=${encodeURIComponent(waMessage)}`
+        : `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+
     return (
-        <section ref={ref} className={`letter-section ${open ? 'is-open' : ''}`} aria-labelledby="letter-title">
-            <h2 id="letter-title" className="section-title">
-                A letter for you
+        <section ref={ref} className={`prize-section ${open ? 'is-open' : ''}`} aria-labelledby="prize-title">
+            <h2 id="prize-title" className="section-title">
+                Pick your anniversary prize
             </h2>
+            <p className="section-intro">
+                {!open
+                    ? 'Feed the cats five fish above to unwrap your 3rd-anniversary gift.'
+                    : claimedPrize
+                      ? 'Your official voucher is stamped and ready to redeem.'
+                      : 'Choose one gear upgrade for our next run, trail, or match — Cad is buying.'}
+            </p>
+
             {!open ? (
-                <div className="envelope" aria-label="A sealed letter">
-                    <p>Sealed until the cats have had five fish.</p>
+                <div className="gift-locked" aria-label="A wrapped anniversary gift">
+                    <div className="gift-ribbon-v" aria-hidden="true" />
+                    <div className="gift-ribbon-h" aria-hidden="true" />
+                    <div className="gift-seal">3RD</div>
+                    <p>Wrapped up until the cats have had five fish.</p>
                 </div>
+            ) : !claimedPrize ? (
+                <>
+                    <div className="prize-grid">
+                        {prizes.map((p) => {
+                            const selected = pendingId === p.id;
+                            return (
+                                <Tilt key={p.id} className={`prize-card ${selected ? 'is-selected' : ''}`} max={8}>
+                                    <div className="prize-art">
+                                        <span className="prize-badge">{p.badge}</span>
+                                        <img src={p.img} alt={p.alt} loading="lazy" />
+                                    </div>
+                                    <div className="prize-body">
+                                        <p className="ticket-kind">{p.tag}</p>
+                                        <h3>{p.title}</h3>
+                                        <p>{p.pitch}</p>
+                                        <button
+                                            type="button"
+                                            className={`prize-pick-btn ${selected ? 'is-active' : ''}`}
+                                            onClick={() => setPendingId(p.id)}
+                                            aria-pressed={selected}
+                                        >
+                                            {selected ? 'Selected!' : 'Pick this gift'}
+                                        </button>
+                                    </div>
+                                </Tilt>
+                            );
+                        })}
+                    </div>
+
+                    {pendingPrize && (
+                        <div className="prize-confirm" role="region" aria-live="polite">
+                            <div>
+                                <p className="ticket-kind">Ready to lock it in?</p>
+                                <p className="prize-confirm-title">
+                                    Claim <strong>{pendingPrize.title}</strong> as your 3rd anniversary gift?
+                                </p>
+                            </div>
+                            <button type="button" className="redeem" onClick={confirmClaim}>
+                                Yes, claim my gift!
+                            </button>
+                        </div>
+                    )}
+                </>
             ) : (
-                <article className="letter">
-                    <img className="letter-rings" src="cutouts/rings.webp" alt="" aria-hidden="true" />
-                    <p className="letter-greeting">{letter.greeting}</p>
-                    {letter.paragraphs.map((p) => (
-                        <p key={p.slice(0, 24)}>{p}</p>
-                    ))}
-                    <p className="letter-closing">{letter.closing}</p>
-                    <p className="letter-signature">{letter.signature}</p>
-                    <SleepingCat className="cat-letter" />
+                <article className="ticket voucher" aria-live="polite">
+                    <PeekingCat className="peek-hero" />
+                    <PeekingCat tone="red" className="peek-hero-2" />
+
+                    <div className="voucher-main">
+                        <div className="voucher-art">
+                            <img src={claimedPrize.img} alt={claimedPrize.alt} />
+                        </div>
+                        <div className="voucher-copy">
+                            <p className="ticket-kind">Official Anniversary Voucher &middot; #2512-03</p>
+                            <h3>{claimedPrize.title}</h3>
+                            <p className="voucher-meta">Redeemed by Nand &middot; Paid in full by Cad &middot; Valid forever</p>
+                            <blockquote className="voucher-note">
+                                “{giftNote.line}” <span>&mdash; {giftNote.sign}</span>
+                            </blockquote>
+                        </div>
+                    </div>
+
+                    <div className="voucher-actions">
+                        <a className="wa-btn" href={waUrl} target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.2-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2 .1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 .9.9 1.9 1.2 2.2 1.3.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.6.8 1.9.9.3.2.5.2.5.4.1.2.1.7-.1 1.3z" />
+                            </svg>
+                            Send my pick to Cad on WhatsApp
+                        </a>
+                        <button
+                            type="button"
+                            className="change-pick-btn"
+                            onClick={() => {
+                                setPendingId(null);
+                                onChangePick();
+                            }}
+                        >
+                            Change my pick
+                        </button>
+                    </div>
                 </article>
             )}
         </section>
@@ -281,10 +400,18 @@ function Film({ onVideoPlay }) {
 }
 
 function MusicToggle({ playing, onToggle }) {
+    const label = playing ? 'Pause our song' : 'Play our song';
     return (
-        <button type="button" className={`music ${playing ? 'is-playing' : ''}`} onClick={onToggle} aria-pressed={playing}>
+        <button type="button" className={`music ${playing ? 'is-playing' : ''}`} onClick={onToggle} aria-pressed={playing} aria-label={label}>
             <span className="music-dot" aria-hidden="true" />
-            {playing ? 'Pause our song' : 'Play our song'}
+            <svg className="music-icon" viewBox="0 0 24 24" aria-hidden="true">
+                {playing ? (
+                    <path d="M7 5h3v14H7zm7 0h3v14h-3z" />
+                ) : (
+                    <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                )}
+            </svg>
+            <span className="music-label">{label}</span>
         </button>
     );
 }
@@ -292,13 +419,25 @@ function MusicToggle({ playing, onToggle }) {
 function AnniversaryPage() {
     const [opened, setOpened] = useState(() => {
         try {
-            return localStorage.getItem('nand-cad-letter-opened') === '1';
+            return localStorage.getItem('nand-cad-prize-unlocked') === '1';
         } catch {
             return false;
         }
     });
+    const [claimedId, setClaimedId] = useState(() => {
+        try {
+            return localStorage.getItem('nand-cad-prize-pick') || '';
+        } catch {
+            return '';
+        }
+    });
     const [justOpened, setJustOpened] = useState(false);
     const [lightbox, setLightbox] = useState({ items: [], index: null });
+
+    useEffect(() => {
+        const t = setTimeout(() => ScrollTrigger.refresh(), 250);
+        return () => clearTimeout(t);
+    }, []);
 
     const audio = useMemo(() => {
         const a = new Audio('bg-music.mp3');
@@ -325,19 +464,35 @@ function AnniversaryPage() {
         }
     };
 
-    const handleOpenLetter = () => {
+    const handleUnlockPrize = () => {
         setOpened(true);
         setJustOpened(true);
         try {
-            localStorage.setItem('nand-cad-letter-opened', '1');
+            localStorage.setItem('nand-cad-prize-unlocked', '1');
+        } catch {}
+    };
+
+    const handleClaimPrize = (id) => {
+        setClaimedId(id);
+        try {
+            localStorage.setItem('nand-cad-prize-pick', id);
+        } catch {}
+    };
+
+    const handleChangePick = () => {
+        setClaimedId('');
+        try {
+            localStorage.removeItem('nand-cad-prize-pick');
         } catch {}
     };
 
     const handleReplayQuiz = () => {
         setOpened(false);
+        setClaimedId('');
         setJustOpened(false);
         try {
-            localStorage.removeItem('nand-cad-letter-opened');
+            localStorage.removeItem('nand-cad-prize-unlocked');
+            localStorage.removeItem('nand-cad-prize-pick');
         } catch {}
     };
 
@@ -354,13 +509,21 @@ function AnniversaryPage() {
                 <CatWalk tone="red" />
                 <StoryTimeline />
                 <PawTrail />
+                <RunTrailLog />
+                <PawTrail className="trail-right" />
                 <Moments onOpenPhoto={(items, index) => setLightbox({ items, index })} />
                 <Catastrophes onOpenPhoto={(items, index) => setLightbox({ items, index })} />
                 <CatWalk reverse />
                 <Numbers days={days} />
                 <PawTrail />
-                <FeedTheCats onOpen={handleOpenLetter} onReplay={handleReplayQuiz} opened={opened} />
-                <Letter open={opened} shouldScroll={justOpened} />
+                <FeedTheCats onOpen={handleUnlockPrize} onReplay={handleReplayQuiz} opened={opened} />
+                <PrizePicker
+                    open={opened}
+                    shouldScroll={justOpened}
+                    claimedId={claimedId}
+                    onClaim={handleClaimPrize}
+                    onChangePick={handleChangePick}
+                />
                 <PawTrail className="trail-right" />
                 <Film onVideoPlay={pauseMusic} />
             </main>

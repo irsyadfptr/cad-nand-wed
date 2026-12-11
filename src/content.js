@@ -2,6 +2,10 @@
 
 export const WEDDING_DATE = '2023-12-25T14:30:00+07:00';
 
+// Optional: put Cad's WhatsApp number in international format without "+" (e.g. '6281234567890')
+// so the claim button opens his chat directly. Leave empty to open WhatsApp's contact picker.
+export const CAD_WHATSAPP = '';
+
 export const names = { her: 'Nand', him: 'Cad' };
 
 export const hero = {
@@ -68,16 +72,37 @@ export const chapters = [
     },
 ];
 
-// "Purr-fect moments": the gallery. Funny and sweet, in no particular order.
+// "Run & Trail Log": Strava-meets-scrapbook section.
+export const trailLog = {
+    title: 'Run & Trail Log',
+    intro: 'Two cats who traded lazy Sundays for early alarms, sweaty high-fives, and post-run iced coffee.',
+    art: 'art/running-cats.webp',
+    artAlt: 'Two cute cats jogging together along a sunlit mountain trail',
+    routeTitle: 'Blitar → Every Trail Ahead',
+    stats: [
+        { label: 'Activity', value: 'Runs & Trails' },
+        { label: 'Avg Pace', value: 'Coffee Speed' },
+        { label: 'Elevation', value: 'Upward Only' },
+        { label: 'Post-Run Fuel', value: 'Iced Latte' },
+    ],
+    checkpoints: [
+        { km: 'KM 01', label: '5am alarm (regret)' },
+        { km: 'KM 05', label: 'Actually having fun' },
+        { km: 'SUMMIT', label: 'Sweaty selfie + views' },
+        { km: 'FINISH', label: 'Carbs & iced coffee' },
+    ],
+};
+
+// "Purr-fect moments": the gallery. Funny and sweet, ordered to balance the 3 desktop columns.
 export const moments = [
     { img: 'photos/walk.jpg', caption: 'Griya Joglo, 25 December 2023. Married, and still giggling.', alt: 'Walking hand in hand in white, looking back over our shoulders' },
     { img: 'photos/stairs.jpg', caption: 'The bouquet. She laughed so hard he nearly dropped it.', alt: 'Cad handing Nand a white bouquet on the stairs while she laughs' },
     { img: 'photos/graduation.jpg', caption: 'Before everything: snacks, flowers and one very obvious crush.', alt: 'Us at graduation behind a table of gifts and flowers' },
-    { img: 'photos/kitchen.jpg', caption: 'Two cups, one croissant, zero intention of sharing.', alt: 'Nand smiling over a cup of coffee across the table' },
+    { img: 'photos/onepiece.jpg', caption: 'Crashed a wedding on Whole Cake Island. Ours went better.', alt: 'Posing in front of the Sanji and Pudding wedding cut-out' },
     { img: 'photos/hug.jpg', caption: 'The longest hug of the whole day.', alt: 'A long hug after the akad' },
     { img: 'photos/goat.jpg', caption: 'We paid to watch stand-up. We do it for free at home.', alt: 'Selfie at the GOAT stand-up show' },
     { img: 'photos/toss.jpg', caption: 'Bouquet toss. Everyone wanted it very badly.', alt: 'Nand throwing the bouquet while friends reach for it' },
-    { img: 'photos/onepiece.jpg', caption: 'Crashed a wedding on Whole Cake Island. Ours went better.', alt: 'Posing in front of the Sanji and Pudding wedding cut-out' },
+    { img: 'photos/kitchen.jpg', caption: 'Two cups, one croissant, zero intention of sharing.', alt: 'Nand smiling over a cup of coffee across the table' },
     { img: 'photos/ringhands.jpg', caption: 'Two rings and one very nervous groom.', alt: 'Our hands with wedding rings over the lace dress' },
     { img: 'photos/holdhands.jpg', caption: 'The quiet bits are my favourite bits.', alt: 'Our hands held across a window seat with white lilies' },
     { img: 'photos/doorway.jpg', caption: 'Just us, in a doorway, for one second.', alt: 'Our silhouettes, foreheads touching, in a bright doorway' },
@@ -114,7 +139,7 @@ export const numbers = [
     { value: '∞', label: 'pizza dinners still to go' },
 ];
 
-// "Feed the cats": every right answer drops a fish in the bowl. Five fish open the letter.
+// "Feed the cats": every right answer drops a fish in the bowl. Five fish unlock your anniversary prize.
 export const quiz = [
     {
         q: 'Where did we have our akad?',
@@ -143,17 +168,40 @@ export const quiz = [
     },
 ];
 
-// TODO: rewrite this in your own words — this is a placeholder draft.
-export const letter = {
-    greeting: 'Dear Nand,',
-    paragraphs: [
-        'Three years ago I sat across from your father, said one long sentence without breathing, and became the luckiest man in Blitar. I have been trying to deserve it ever since.',
-        'Thank you for every ordinary day: the pizza dinners, the arcade nights, the shows we laughed through, the quiet mornings by the window. Thank you for the hard days too, for staying soft when things were not.',
-        'They say cats have nine lives. I would spend every one of them with you.',
-    ],
-    closing: 'Happy third anniversary. I love you.',
-    signature: 'Cad',
+export const giftNote = {
+    line: 'Happy 3rd anniversary, Nand. Every mile, mountain, and match is better with you.',
+    sign: 'Love, Cad',
 };
+
+export const prizes = [
+    {
+        id: 'vest',
+        title: 'Running / Trekking Vest',
+        tag: 'Trail Ready',
+        badge: 'Pace & Peaks',
+        img: 'art/prize-vest.webp',
+        alt: 'Illustrated trail running hydration vest with soft flasks',
+        pitch: 'Lightweight hydration vest for sunrise runs, long trails, and carrying emergency snacks.',
+    },
+    {
+        id: 'pole',
+        title: 'Trekking Pole',
+        tag: 'Summit Partner',
+        badge: 'Trail Boss',
+        img: 'art/prize-pole.webp',
+        alt: 'Illustrated folding trekking poles with cork handles',
+        pitch: 'Ultralight folding poles for steep climbs, muddy descents, and conquering our next peak together.',
+    },
+    {
+        id: 'racket',
+        title: 'Tennis Racket',
+        tag: 'Court Champion',
+        badge: 'Game, Set, Match',
+        img: 'art/prize-racket.webp',
+        alt: 'Illustrated crimson and ivory tennis racket with tennis balls',
+        pitch: 'A fresh racket for weekend rallies, dramatic serves, and inevitably beating Cad in straight sets.',
+    },
+];
 
 // The little film is rendered from /trailer. Drop your own at public/video/anniversary.mp4 to replace it.
 export const film = {

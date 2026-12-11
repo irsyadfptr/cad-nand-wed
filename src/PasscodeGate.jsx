@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PeekingCat, Sparkle } from './Ornaments';
+import { burst } from './confetti';
 
 const PASSCODE = '2512';
 
@@ -18,6 +19,7 @@ export default function PasscodeGate({ onUnlock }) {
             if (next.length === 4) {
                 if (next === PASSCODE) {
                     setUnlocking(true);
+                    burst({ x: 0.5, y: 0.45, count: 80, hearts: true });
                     setTimeout(() => onUnlock(), 650);
                 } else {
                     setError(true);
