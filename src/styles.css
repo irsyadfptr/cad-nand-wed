@@ -313,7 +313,7 @@ button {
     max-width: none;
     transform: translateX(-50%);
     pointer-events: none;
-    filter: drop-shadow(0 12px 22px rgba(37, 22, 36, 0.18));
+    filter: drop-shadow(0 14px 18px rgba(37, 22, 36, 0.24)) drop-shadow(0 2px 3px rgba(37, 22, 36, 0.16));
     animation: rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
 }
 @keyframes rise {
@@ -322,15 +322,41 @@ button {
         transform: translateX(-50%) translateY(36px);
     }
 }
+
+/* ---------- Paper-Cut Craft Strata & Exposed Edges ---------- */
+.orn {
+    overflow: visible;
+    filter: drop-shadow(0 5px 6px rgba(37, 22, 36, 0.2)) drop-shadow(0 1px 1.5px rgba(37, 22, 36, 0.16));
+}
+.pc-back {
+    filter: drop-shadow(0 1.5px 1.2px rgba(37, 22, 36, 0.24));
+}
+.pc-mid {
+    filter: drop-shadow(0 2.5px 2px rgba(37, 22, 36, 0.3));
+}
+.pc-front {
+    filter: drop-shadow(0 2px 1.8px rgba(37, 22, 36, 0.34));
+}
+.pc-cut {
+    stroke: rgba(255, 253, 247, 0.58);
+    stroke-width: 1.1;
+    paint-order: stroke fill;
+}
+
 .sparkle {
     position: absolute;
-    width: 26px;
-    fill: var(--gold);
+    width: 28px;
 }
-.s1 { top: 6%; left: 3%; }
-.s2 { top: 5%; right: 4%; width: 20px; fill: var(--olive); }
-.s3 { top: 68%; left: 5%; width: 32px; fill: var(--red); }
-.s4 { top: 3%; right: 24%; width: 16px; fill: var(--gold); }
+.sparkle .sparkle-back { fill: var(--gold); }
+.sparkle .sparkle-top { fill: #fff6de; }
+.s1 { top: 2.5%; left: 1.5%; }
+.s2 { top: 5%; right: 4%; width: 22px; }
+.s2 .sparkle-back { fill: var(--olive); }
+.s2 .sparkle-top { fill: #e9ebd8; }
+.s3 { top: 68%; left: 5%; width: 34px; }
+.s3 .sparkle-back { fill: var(--red); }
+.s3 .sparkle-top { fill: var(--stock); }
+.s4 { top: 3%; right: 24%; width: 18px; }
 .float {
     position: absolute;
 }
@@ -356,24 +382,35 @@ button {
 }
 .rosette {
     width: 100%;
-    filter: drop-shadow(0 12px 14px rgba(43, 22, 34, 0.22));
+    filter: drop-shadow(0 12px 14px rgba(43, 22, 34, 0.24));
 }
 .ros-edge { fill: var(--red); }
-.ros-tail { fill: #9c1f34; }
-.ros-face { fill: #fffdf9; stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 3 3; }
-.ros-arc { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; fill: var(--red); }
-.ros-num { font-family: var(--display); font-weight: 900; font-size: 46px; fill: var(--stock-ink); }
+.ros-mid { fill: var(--gold); }
+.ros-tail { fill: #a72137; }
+.ros-tail-fold { fill: #7f1729; }
+.ros-face { fill: #fffdf9; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 3; }
+.ros-arc { font-family: var(--display); font-weight: 700; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; fill: var(--red); }
+.ros-num { font-family: var(--display); font-weight: 900; font-size: 44px; fill: var(--stock-ink); }
 
 /* ---------- Cats ---------- */
 .cat .cat-fur { fill: var(--stock-ink); }
+.cat .cat-fur-back { fill: #1b0d16; }
+.cat .cat-belly { fill: #4a3140; }
+.cat .cat-cheek { fill: #402636; }
+.cat .cat-backing { fill: #fffdf9; }
+.cat .cat-tail-cut { fill: #1b0d16; }
 .cat-red .cat-fur { fill: var(--red); }
-.cat .cat-ear { fill: #6b4c5a; }
-.cat-red .cat-ear { fill: #f2a3b0; }
+.cat-red .cat-fur-back { fill: #9c1f34; }
+.cat-red .cat-belly { fill: #e35d73; }
+.cat-red .cat-cheek { fill: #df4d65; }
+.cat-red .cat-tail-cut { fill: #9c1f34; }
+.cat .cat-ear { fill: #755162; }
+.cat-red .cat-ear { fill: #f7b8c3; }
 .cat .cat-eye { fill: var(--cat-eye); }
 .cat .cat-pupil { fill: var(--stock-ink); }
-.cat .cat-nose { fill: #f2a3b0; }
+.cat .cat-nose { fill: #f5b3bf; }
 .cat .cat-line,
-.cat .cat-closed { fill: none; stroke: #f9dde2; stroke-width: 1.6; stroke-linecap: round; }
+.cat .cat-closed { fill: none; stroke: #fbe3e5; stroke-width: 1.6; stroke-linecap: round; }
 .cat .cat-tail { fill: none; stroke: var(--stock-ink); stroke-width: 8; stroke-linecap: round; }
 .cat-red .cat-tail { stroke: var(--red); }
 .cat .cat-z { font-family: var(--display); font-weight: 700; font-size: 13px; fill: var(--ink-soft); }
@@ -396,13 +433,17 @@ button {
     height: 80px;
     max-width: 900px;
     margin: 0 auto;
-    opacity: 0.35;
+    opacity: 0.55;
 }
 .paw-trail .paw {
     position: absolute;
-    width: 24px;
-    fill: var(--ink);
+    width: 28px;
 }
+.paw .paw-base { fill: #fffdf9; }
+.paw .paw-pad { fill: var(--ink); }
+.trail-right .paw .paw-pad { fill: var(--red); }
+.moment-paw .paw-base { fill: var(--stock); }
+.moment-paw .paw-pad { fill: var(--red); }
 .trail-right {
     transform: scaleX(-1);
 }
@@ -577,9 +618,17 @@ main > section {
     width: clamp(70px, 14vw, 104px);
 }
 .feeder .cat .cat-fur { fill: #f3f1f6; }
+.feeder .cat .cat-fur-back { fill: #cfc6d8; }
+.feeder .cat .cat-belly { fill: #ffffff; }
+.feeder .cat .cat-ear { fill: #e3b9c5; }
+.feeder .cat .cat-tail-cut { fill: #cfc6d8; }
 .feeder .cat .cat-tail { stroke: #f3f1f6; }
 .feeder .cat .cat-pupil { fill: #241a2c; }
 .feeder .cat-red .cat-fur { fill: #ff6b80; }
+.feeder .cat-red .cat-fur-back { fill: #c62e47; }
+.feeder .cat-red .cat-belly { fill: #ff9ead; }
+.feeder .cat-red .cat-ear { fill: #ffd0d8; }
+.feeder .cat-red .cat-tail-cut { fill: #c62e47; }
 .feeder .cat-red .cat-tail { stroke: #ff6b80; }
 .feeder-cat.is-happy {
     animation: hop 0.5s ease-out;
@@ -604,7 +653,9 @@ main > section {
     width: clamp(30px, 6vw, 42px);
     transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.3s;
 }
-.fish path { fill: #ffb24a; }
+.fish .fish-back { fill: #d9821f; }
+.fish .fish-body { fill: #ffb24a; }
+.fish .fish-fin { fill: #ffe0a8; }
 .fish .fish-eye { fill: #241a2c; }
 .bowl-fish .is-empty {
     opacity: 0.18;
@@ -615,8 +666,12 @@ main > section {
 }
 .bowl {
     width: 100%;
+    overflow: visible;
 }
-.bowl path { fill: #ff6b80; }
+.bowl .bowl-inner { fill: #8f2238; }
+.bowl .bowl-body { fill: #ff6b80; }
+.bowl .bowl-band { fill: #e04d65; }
+.bowl .bowl-fish-mark { fill: #ffd0d8; }
 .bowl .bowl-rim { fill: none; stroke: #ffd0d8; stroke-width: 6; stroke-linecap: round; }
 .feeder-mood {
     margin: 0.4rem 0 0;
@@ -1072,11 +1127,12 @@ main > section {
     width: 64px;
 }
 .footer-heart {
-    width: 22px;
-    fill: var(--red);
+    width: 24px;
     margin-bottom: 3.2rem;
     animation: beat 1.6s ease-in-out infinite;
 }
+.footer-heart .heart-back { fill: var(--red); }
+.footer-heart .heart-front { fill: #f9b5c1; }
 @keyframes beat {
     15% { transform: scale(1.25); }
     30% { transform: scale(1); }
@@ -1192,11 +1248,11 @@ main > section {
         margin-top: 0 !important;
     }
     .scene {
-        height: clamp(460px, 68svh, 580px);
+        height: clamp(475px, 69svh, 595px);
     }
     .scene-type {
         font-size: 18vw;
-        inset: 7% 0 auto;
+        inset: 9.5% 0 auto;
         flex-direction: column;
         align-items: center;
     }
@@ -1206,7 +1262,7 @@ main > section {
     }
     .f3 { top: 8%; right: 2%; width: 62px; }
     .scene-couple {
-        height: 52%;
+        height: 50%;
     }
     .f1 { top: 38%; left: 3%; width: 42px; }
     .f2 { top: 40%; right: 3%; width: 42px; }
@@ -1412,9 +1468,11 @@ main > section {
 }
 .f1 { width: clamp(56px, 6vw, 84px); }
 .f2 { width: clamp(60px, 6.5vw, 90px); }
-.yarn .yarn-ball { fill: #f2a3b0; }
-.yarn .yarn-line,
-.yarn .yarn-thread { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linecap: round; }
+.yarn .yarn-back { fill: #c62e47; }
+.yarn .yarn-band-1 { fill: #f4a8b6; }
+.yarn .yarn-band-2 { fill: #df4d65; }
+.yarn .yarn-band-3 { fill: #fbe3e5; }
+.yarn .yarn-thread-cut { fill: #c62e47; }
 
 /* ---------- Meet the cats ---------- */
 .meet-grid {

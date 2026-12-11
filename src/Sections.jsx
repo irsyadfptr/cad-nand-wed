@@ -515,8 +515,13 @@ export function Finale({ her, him }) {
             </p>
             <div className="finale-cats" aria-hidden="true">
                 <SittingCat tone="red" />
-                <svg className="orn footer-heart" viewBox="0 0 24 22">
-                    <path d="M12 21 C 4 14 0 10 0 6 A6 6 0 0 1 12 4 A6 6 0 0 1 24 6 C24 10 20 14 12 21Z" />
+                <svg className="orn footer-heart" viewBox="0 0 26 24" aria-hidden="true">
+                    <g className="pc-back">
+                        <path className="heart-back pc-cut" d="M13 22 C 4 14.5 0 10 0 6 A6.5 6.5 0 0 1 13 4 A6.5 6.5 0 0 1 26 6 C26 10 22 14.5 13 22Z" />
+                    </g>
+                    <g className="pc-front">
+                        <path className="heart-front pc-cut" d="M13 18.5 C 7.5 13.5 5 10.5 5 7.5 A4 4 0 0 1 13 6.2 A4 4 0 0 1 21 7.5 C21 10.5 18.5 13.5 13 18.5Z" />
+                    </g>
                 </svg>
                 <SittingCat flip />
             </div>

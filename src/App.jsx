@@ -178,9 +178,18 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
                                 <Fish key={i} className={i < step ? 'is-in' : 'is-empty'} />
                             ))}
                         </div>
-                        <svg className="bowl" viewBox="0 0 200 70" aria-hidden="true">
-                            <path d="M8 10 H192 C186 50 160 66 100 66 C40 66 14 50 8 10 Z" />
-                            <path className="bowl-rim" d="M8 10 H192" />
+                        <svg className="bowl" viewBox="0 0 200 72" aria-hidden="true">
+                            <g className="pc-back">
+                                <ellipse className="bowl-inner" cx="100" cy="13" rx="92" ry="8" />
+                                <path className="bowl-rim pc-cut" d="M8 12 H192" />
+                            </g>
+                            <g className="pc-mid">
+                                <path className="bowl-body pc-cut" d="M8 12 H192 C186 52 160 68 100 68 C40 68 14 52 8 12 Z" />
+                            </g>
+                            <g className="pc-front">
+                                <path className="bowl-band pc-cut" d="M18 32 H182 C176 47 166 56 154 60 H46 C34 56 24 47 18 32 Z" />
+                                <path className="bowl-fish-mark pc-cut" d="M88 46 C94 38 106 38 111 46 C106 54 94 54 88 46 Z M110 46 L118 40 L116 46 L118 52 Z" />
+                            </g>
                         </svg>
                         <p className="feeder-mood">
                             {step} of {quiz.length} fish. Mood: {mood}
