@@ -2,10 +2,6 @@
 
 export const WEDDING_DATE = '2023-12-25T14:30:00+07:00';
 
-// Optional: put Cad's WhatsApp number in international format without "+" (e.g. '6281234567890')
-// so the claim button opens his chat directly. Leave empty to open WhatsApp's contact picker.
-export const CAD_WHATSAPP = '';
-
 export const names = { her: 'Nand', him: 'Cad' };
 
 export const hero = {
@@ -74,6 +70,8 @@ export const trailLog = {
     intro: 'Two cats who traded lazy Sundays for early alarms, sweaty high-fives, and post-run Sweet of Sourdough.',
     art: 'art/running-cats.webp',
     artAlt: 'Two cute cats jogging together along a sunlit mountain trail',
+    badge: 'art/sourdough-badge.webp',
+    badgeAlt: 'Paper-cut sticker of a warm sourdough loaf with a heart of butter',
     routeTitle: 'Blitar → GBK 10K → Every Trail Ahead',
     stats: [
         { label: 'Activity', value: 'Runs & Trails' },
@@ -95,7 +93,7 @@ export const moments = [
     { img: 'photos/stairs.jpg', caption: 'The bouquet. She laughed so hard he nearly dropped it.', alt: 'Cad handing Nand a white bouquet on the stairs while she laughs' },
     { img: 'photos/gbk-run.jpg', caption: 'GBK Stadium 10K. Medal tested for real gold immediately.', alt: 'Cad biting his 10K medal while hugging Nand at GBK Stadium' },
     { img: 'photos/onepiece.jpg', caption: 'Crashed a wedding on Whole Cake Island. Ours went better.', alt: 'Posing in front of the Sanji and Pudding wedding cut-out' },
-    { img: 'photos/hug.jpg', caption: 'The longest hug of the whole day.', alt: 'A long hug after the akad' },
+    { img: 'photos/hug.jpg', caption: 'The longest hug of the whole day.', alt: 'A long hug after the wedding vows' },
     { img: 'photos/solo-soto.jpg', caption: 'Soto Triwindu, Solo. Worth every early morning.', alt: 'Smiling together outside Soto Triwindu in Solo' },
     { img: 'photos/toss.jpg', caption: 'Bouquet toss. Everyone wanted it very badly.', alt: 'Nand throwing the bouquet while friends reach for it' },
     { img: 'photos/kitchen.jpg', caption: 'Two cups, one croissant, zero intention of sharing.', alt: 'Nand smiling over a cup of coffee across the table' },
@@ -104,11 +102,11 @@ export const moments = [
     { img: 'photos/flower-lights.jpg', caption: 'A whole room of glowing flowers, still only looking at you.', alt: 'Smiling together surrounded by glowing yellow floral projections' },
     { img: 'photos/goat.jpg', caption: 'We paid to watch stand-up. We do it for free at home.', alt: 'Selfie at the GOAT stand-up show' },
     { img: 'photos/garden-laugh.jpg', caption: 'Caught mid-laugh under the garden vines.', alt: 'Nand laughing while checking her phone under a leafy pergola' },
-    { img: 'photos/holdhands.jpg', caption: 'The quiet bits are my favourite bits.', alt: 'Our hands held across a window seat with white lilies' },
+    { img: 'photos/holdhands.jpg', caption: 'The quiet bits are my favorite bits.', alt: 'Our hands held across a window seat with white lilies' },
     { img: 'photos/ringhands.jpg', caption: 'Two rings and one very nervous groom.', alt: 'Our hands with wedding rings over the lace dress' },
     { img: 'photos/curtain.jpg', caption: 'Year three. Same window light, same silly grin.', alt: 'Us facing each other in front of a sheer curtain' },
     { img: 'photos/doorway.jpg', caption: 'Just us, in a doorway, for one second.', alt: 'Our silhouettes, foreheads touching, in a bright doorway' },
-    { img: 'photos/pine-trail.jpg', caption: 'Pine trees, wildflowers, and my favourite trail buddy.', alt: 'Nand walking along a sunny pine trail with orange wildflowers' },
+    { img: 'photos/pine-trail.jpg', caption: 'Pine trees, wildflowers, and my favorite trail buddy.', alt: 'Nand walking along a sunny pine trail with orange wildflowers' },
 ];
 
 // "Cat-astrophes": the bloopers.
@@ -117,7 +115,7 @@ export const bloopers = [
     { img: 'photos/window.jpg', caption: 'Visiting hours are over', alt: 'Black and white portrait through a wooden window frame' },
     { img: 'photos/artjog.jpg', caption: 'Two very serious art critics', alt: 'Each of us holding an art receipt over our face' },
     { img: 'photos/train.jpg', caption: "Caught replying 'ok' to a nine-paragraph text", alt: 'Nand on the train, masked, reading her phone' },
-    { img: 'photos/reach.jpg', caption: 'Synchronised falling, take four', alt: 'Both of us reaching forward on the floor, laughing' },
+    { img: 'photos/reach.jpg', caption: 'Synchronized falling, take four', alt: 'Both of us reaching forward on the floor, laughing' },
     { img: 'photos/park.jpg', caption: 'He said one photo. It was forty.', alt: 'Selfie together under a big tree' },
     { img: 'photos/paper.jpg', caption: 'Hide and seek champion (she lost)', alt: 'Nand smiling behind a paper-panel artwork' },
     { img: 'photos/sofa.jpg', caption: 'Two very cool pairs of sneakers', alt: 'Our feet and sneakers by the sofa in window light' },
@@ -136,7 +134,7 @@ export const findNand = {
 // "Three years in numbers". The day count is added live.
 export const numbers = [
     { value: '1', label: 'wedding, the best day ever' },
-    { value: '100+', label: 'ayam goreng orders on GoFood' },
+    { value: '100+', label: 'fried chicken orders on GoFood' },
     { value: '2', label: 'people who laugh at the same dumb things' },
     { value: '∞', label: 'time in the bedroom' },
 ];
@@ -145,12 +143,12 @@ export const numbers = [
 export const quiz = [
     {
         q: "What is Irsyad's favorite food?",
-        options: ['Fried Rice', 'Geprek', 'Bubur ayam', 'None of the above'],
+        options: ['Fried rice', 'Crispy smashed chicken', 'Chicken porridge', 'None of the above'],
         answer: 3,
         correctNote: "You're right — Irsyad's favorite food is your cooking.",
     },
     {
-        q: 'How many tickets did you win on your first arcade try that you wore as a mahkota?',
+        q: 'How many tickets did you win on your first arcade try that you wore as a crown?',
         options: ['50', '100', '150', '1,000'],
         answer: 2,
         correctNote: 'Glad you remember this :)',

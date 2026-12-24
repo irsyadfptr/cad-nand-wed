@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { WEDDING_DATE, CAD_WHATSAPP, names, hero, quiz, prizes, giftNote } from './content';
+import { WEDDING_DATE, names, hero, quiz, prizes, giftNote } from './content';
 import { PeekingCat, SittingCat, Rosette, Sparkle, PawTrail, Fish, Yarn } from './Ornaments';
 import { MeetTheCats, LoveEnvelopes, RunTrailLog, Moments, Catastrophes, Numbers, CatWalk, Finale, Lightbox, Tilt } from './Sections';
 import PasscodeGate from './PasscodeGate';
@@ -264,13 +264,177 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
     );
 }
 
+function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const words = text.split(' ');
+    let line = '';
+    let cy = y;
+    for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, cy);
+            line = words[i];
+            cy += lineHeight;
+        } else {
+            line = test;
+        }
+    }
+    if (line) ctx.fillText(line, x, cy);
+    return cy;
+}
+
+async function downloadVoucherPng(prize) {
+    const W = 1200;
+    const H = 680;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Warm ivory backdrop
+    ctx.fillStyle = '#FBF7F2';
+    ctx.fillRect(0, 0, W, H);
+
+    // Blush paper-cut card body
+    ctx.save();
+    ctx.shadowColor = 'rgba(43, 22, 34, 0.16)';
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 14;
+    drawRoundedRect(ctx, 44, 44, W - 88, H - 88, 28);
+    ctx.fillStyle = '#FBE3E5';
+    ctx.fill();
+    ctx.restore();
+
+    // Dashed crimson craft border
+    ctx.save();
+    drawRoundedRect(ctx, 64, 64, W - 128, H - 128, 20);
+    ctx.strokeStyle = 'rgba(198, 46, 71, 0.35)';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 8]);
+    ctx.stroke();
+    ctx.restore();
+
+    // Left artwork card
+    const artX = 104;
+    const artY = 132;
+    const artSize = 376;
+    ctx.save();
+    ctx.shadowColor = 'rgba(43, 22, 34, 0.18)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 10;
+    drawRoundedRect(ctx, artX, artY, artSize, artSize, 20);
+    ctx.fillStyle = '#FFFDF9';
+    ctx.fill();
+    ctx.restore();
+
+    try {
+        const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.crossOrigin = 'anonymous';
+            el.onload = () => resolve(el);
+            el.onerror = reject;
+            el.src = prize.img;
+        });
+        ctx.save();
+        drawRoundedRect(ctx, artX + 14, artY + 14, artSize - 28, artSize - 28, 14);
+        ctx.clip();
+        ctx.drawImage(img, artX + 14, artY + 14, artSize - 28, artSize - 28);
+        ctx.restore();
+    } catch {
+        // Fallback if image cannot be drawn
+    }
+
+    // Right column typography
+    const tx = 532;
+    const maxW = 556;
+    ctx.fillStyle = '#C62E47';
+    ctx.font = '700 22px "Big Shoulders Display", system-ui, sans-serif';
+    ctx.fillText('OFFICIAL ANNIVERSARY VOUCHER  ·  #2512-03', tx, 178);
+
+    ctx.fillStyle = '#251624';
+    ctx.font = '900 66px "Big Shoulders Display", system-ui, sans-serif';
+    const titleEndY = wrapCanvasText(ctx, prize.title.toUpperCase(), tx, 250, maxW, 68);
+
+    ctx.fillStyle = '#5C3A4B';
+    ctx.font = '500 24px "Newsreader", Georgia, serif';
+    ctx.fillText('Redeemed by Nand  ·  Paid in full by Cad  ·  Valid forever', tx, titleEndY + 46);
+
+    // Quote box
+    const qY = titleEndY + 84;
+    drawRoundedRect(ctx, tx, qY, maxW, 134, 12);
+    ctx.fillStyle = 'rgba(255, 253, 249, 0.85)';
+    ctx.fill();
+    ctx.fillStyle = '#C62E47';
+    ctx.fillRect(tx, qY, 6, 134);
+
+    ctx.fillStyle = '#3D2837';
+    ctx.font = 'italic 24px "Newsreader", Georgia, serif';
+    const quoteEndY = wrapCanvasText(ctx, `“${giftNote.line}”`, tx + 24, qY + 42, maxW - 44, 34);
+    ctx.fillStyle = '#C62E47';
+    ctx.font = '700 22px "Newsreader", Georgia, serif';
+    ctx.fillText(`— ${giftNote.sign}`, tx + 24, quoteEndY + 34);
+
+    // Crimson + gold wax seal in bottom-right corner
+    ctx.save();
+    ctx.translate(W - 134, H - 134);
+    ctx.beginPath();
+    ctx.arc(0, 0, 44, 0, Math.PI * 2);
+    ctx.fillStyle = '#C62E47';
+    ctx.fill();
+    ctx.strokeStyle = '#D4A359';
+    ctx.lineWidth = 4;
+    ctx.setLineDash([7, 5]);
+    ctx.stroke();
+    ctx.fillStyle = '#FFFDF9';
+    ctx.font = '900 30px "Big Shoulders Display", system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('3RD', 0, 2);
+    ctx.restore();
+
+    // Footer date mark
+    ctx.fillStyle = '#7A5768';
+    ctx.font = '700 20px "Big Shoulders Display", system-ui, sans-serif';
+    ctx.fillText('NAND & CAD  ·  25 DECEMBER 2026', 104, H - 96);
+
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nand-cad-voucher-${prize.id}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
     const ref = useRef(null);
     const [pendingId, setPendingId] = useState(null);
+    const [scamRevealed, setScamRevealed] = useState(Boolean(claimedId));
+    const [saved, setSaved] = useState(false);
 
     useEffect(() => {
         if (open && shouldScroll) ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, [open, shouldScroll]);
+
+    useEffect(() => {
+        if (claimedId) setScamRevealed(true);
+    }, [claimedId]);
+
+    useEffect(() => {
+        if (!open) setScamRevealed(false);
+    }, [open]);
 
     const claimedPrize = prizes.find((p) => p.id === claimedId) || null;
     const pendingPrize = prizes.find((p) => p.id === pendingId) || null;
@@ -288,12 +452,12 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
         setPendingId(null);
     };
 
-    const waMessage = claimedPrize
-        ? `Happy 3rd anniversary Cad!! 🐱❤️ I fed the cats 4 fish and I'm claiming my anniversary gift: ${claimedPrize.title}! (Voucher #2512-03 🎁✨)`
-        : '';
-    const waUrl = CAD_WHATSAPP
-        ? `https://wa.me/${CAD_WHATSAPP}?text=${encodeURIComponent(waMessage)}`
-        : `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+    const handleSaveVoucher = async () => {
+        if (!claimedPrize) return;
+        await downloadVoucherPng(claimedPrize);
+        setSaved(true);
+        setTimeout(() => setSaved(false), 2400);
+    };
 
     return (
         <section ref={ref} className={`prize-section ${open ? 'is-open' : ''}`} aria-labelledby="prize-title">
@@ -304,8 +468,10 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
                 {!open
                     ? 'Feed the cats four fish above to unwrap your 3rd-anniversary gift.'
                     : claimedPrize
-                      ? 'Your official voucher is stamped and ready to redeem.'
-                      : 'A tiny plot twist before you unwrap…'}
+                      ? 'Your official voucher is stamped and ready to save.'
+                      : !scamRevealed
+                        ? 'Surprise! Your anniversary ticket is ready to open.'
+                        : 'A tiny plot twist before you unwrap…'}
             </p>
 
             {!open ? (
@@ -314,6 +480,15 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
                     <div className="gift-ribbon-h" aria-hidden="true" />
                     <div className="gift-seal">3RD</div>
                     <p>Wrapped up until the cats have had four fish.</p>
+                </div>
+            ) : !claimedPrize && !scamRevealed ? (
+                <div className="mangkunegarun-teaser">
+                    <p className="mangkunegarun-teaser-kicker">Official Race Entry &middot; Solo</p>
+                    <h3>Mangkunegarun</h3>
+                    <p className="mangkunegarun-teaser-sub">Admit One &middot; 3rd Anniversary Surprise</p>
+                    <button type="button" className="open-ticket-btn" onClick={() => setScamRevealed(true)}>
+                        Open Ticket
+                    </button>
                 </div>
             ) : !claimedPrize ? (
                 <>
@@ -392,17 +567,18 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
                     </div>
 
                     <div className="voucher-actions">
-                        <a className="wa-btn" href={waUrl} target="_blank" rel="noopener noreferrer">
+                        <button type="button" className="save-voucher-btn" onClick={handleSaveVoucher}>
                             <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.7-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.2-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.6.8 1.9.8 2 .1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 .9.9 1.9 1.2 2.2 1.3.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.6.8 1.9.9.3.2.5.2.5.4.1.2.1.7-.1 1.3z" />
+                                <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1zm-7 14a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z" />
                             </svg>
-                            Send my pick to Cad on WhatsApp
-                        </a>
+                            {saved ? 'Voucher Saved!' : 'Save Voucher'}
+                        </button>
                         <button
                             type="button"
                             className="change-pick-btn"
                             onClick={() => {
                                 setPendingId(null);
+                                setScamRevealed(true);
                                 onChangePick();
                             }}
                         >

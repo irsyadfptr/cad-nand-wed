@@ -305,7 +305,10 @@ export function RunTrailLog() {
 
                 <div className="trail-grid">
                     <figure className="trail-art-frame">
-                        <img src={trailLog.art} alt={trailLog.artAlt} loading="lazy" />
+                        <img className="trail-art-main" src={trailLog.art} alt={trailLog.artAlt} loading="lazy" />
+                        {trailLog.badge && (
+                            <img className="trail-sourdough-sticker" src={trailLog.badge} alt={trailLog.badgeAlt} loading="lazy" />
+                        )}
                         <figcaption>Morning miles &amp; summit smiles &middot; Team Nand &amp; Cad</figcaption>
                     </figure>
 
