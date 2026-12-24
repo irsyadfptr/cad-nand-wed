@@ -22,8 +22,7 @@ export const cats = [
         photo: 'photos/nand-medal.jpg',
         alt: 'Nand smiling proudly holding her Guardian Run 10K finisher medal',
         breed: 'Rare laughing cat',
-        likes: '10K finisher medals, pizza, arcade jackpots, winning every argument about dinner.',
-        dislikes: 'Being hungry. Being told "five more minutes".',
+        bio: '10K medal collector, arcade crown holder, and the only chef whose cooking beats every GoFood order.',
     },
     {
         name: 'Cad',
@@ -31,51 +30,48 @@ export const cats = [
         photo: 'photos/cad-medal.jpg',
         alt: 'Cad at GBK Stadium holding his 10K finisher medal in a Buff Cat t-shirt',
         breed: 'Domestic goofball',
-        likes: 'Nand. Running 10Ks in a Buff Cat shirt. Telling the same joke twice.',
-        dislikes: 'Losing to Nand at the arcade. Which is always.',
+        bio: 'Runs 10Ks in a Buff Cat shirt, tells the same joke twice, and still loses to Nand at the arcade.',
     },
 ];
 
-// "Three chapters": the timeline of how we got here.
-export const chapters = [
+// "Three little notes": sealed paper-cut envelopes Nand taps to unfold.
+export const envelopes = [
     {
-        tag: 'Prologue',
-        date: 'Before 2023',
-        title: 'Snacks, flowers & one obvious crush',
-        text: 'Graduation photos, long chats, and the moment we realised we laughed at the exact same ridiculous things.',
-        photo: 'photos/graduation.jpg',
-        alt: 'Us at graduation behind a table of gifts and flowers',
+        id: 'note-1',
+        seal: '01',
+        tag: 'Note 01',
+        tone: 'ivory',
+        prompt: 'Open for the honest part',
+        title: 'Why I still choose you every day',
+        body: 'Three years in and you are still the first person I want to tell every silly story to, the only running partner I will wake up at 5am for, and my favorite place to come home to. Life with you feels softer, louder, and ten times funnier.',
+        sign: 'Always yours, Cad',
     },
     {
-        tag: 'Chapter 01',
-        date: '25 December 2023',
-        title: 'One breath in Blitar',
-        text: 'Griya Joglo. Two rings, one very nervous groom, the longest hug of the day, and a bouquet she almost made me drop.',
-        photo: 'photos/walk.jpg',
-        alt: 'Walking hand in hand in white at Griya Joglo',
+        id: 'note-2',
+        seal: '02',
+        tag: 'Note 02',
+        tone: 'blush',
+        prompt: 'Open for a tiny confession',
+        title: 'Things I owe you a redo for',
+        body: 'I owe you a much fancier dinner than my nervous "let me meet your parents" speech, a real Mangkunegarun start line where nobody gets scammed, and a hundred more slow mornings with warm sourdough and nowhere to rush.',
+        sign: 'Trying harder every year, Cad',
     },
     {
-        tag: 'Chapter 02',
-        date: '2024 — 2025',
-        title: 'Arcades, comedy shows & 2am cat videos',
-        text: '150-ticket jackpots, crashing a wedding on Whole Cake Island, stand-up nights, and far too many pizza dinners.',
-        photo: 'photos/arcade.jpg',
-        alt: 'Nand laughing behind her hand, holding a 150-ticket arcade roll',
-    },
-    {
-        tag: 'Chapter 03',
-        date: '25 December 2026',
-        title: '10K medals, Solo trips & year three',
-        text: 'GBK finish lines, Solo soto mornings, glowing flower rooms, and a thousand ordinary days I would never trade.',
-        photo: 'photos/gbk-run.jpg',
-        alt: 'Cad biting his 10K medal while hugging Nand at GBK Stadium',
+        id: 'note-3',
+        seal: '03',
+        tag: 'Note 03',
+        tone: 'cream',
+        prompt: 'Open for Year Four',
+        title: 'What I want for us next',
+        body: 'More finisher medals, more Solo food trips, more nights laughing at nothing on the couch, and plenty of quiet hours together with zero alarms. Thank you for being my wife, my best friend, and my favorite home for three whole years.',
+        sign: 'Here is to Year 4, Cad',
     },
 ];
 
 // "Run & Trail Log": Strava-meets-scrapbook section.
 export const trailLog = {
     title: 'Run & Trail Log',
-    intro: 'Two cats who traded lazy Sundays for early alarms, sweaty high-fives, and post-run iced coffee.',
+    intro: 'Two cats who traded lazy Sundays for early alarms, sweaty high-fives, and post-run Sweet of Sourdough.',
     art: 'art/running-cats.webp',
     artAlt: 'Two cute cats jogging together along a sunlit mountain trail',
     routeTitle: 'Blitar → GBK 10K → Every Trail Ahead',
@@ -83,13 +79,13 @@ export const trailLog = {
         { label: 'Activity', value: 'Runs & Trails' },
         { label: 'Avg Pace', value: 'Coffee Speed' },
         { label: 'Elevation', value: 'Upward Only' },
-        { label: 'Post-Run Fuel', value: 'Iced Latte' },
+        { label: 'Post-Run Fuel', value: 'Sweet of Sourdough' },
     ],
     checkpoints: [
         { km: 'KM 01', label: '5am alarm (regret)' },
         { km: 'KM 05', label: 'Actually having fun' },
         { km: 'SUMMIT', label: 'Sweaty selfie + views' },
-        { km: 'FINISH', label: 'Carbs & iced coffee' },
+        { km: 'FINISH', label: 'Sweet of Sourdough' },
     ],
 };
 
@@ -140,37 +136,36 @@ export const findNand = {
 // "Three years in numbers". The day count is added live.
 export const numbers = [
     { value: '1', label: 'wedding, the best day ever' },
-    { value: '150', label: 'arcade tickets, on the first try' },
+    { value: '100+', label: 'ayam goreng orders on GoFood' },
     { value: '2', label: 'people who laugh at the same dumb things' },
-    { value: '∞', label: 'pizza dinners still to go' },
+    { value: '∞', label: 'time in the bedroom' },
 ];
 
-// "Feed the cats": every right answer drops a fish in the bowl. Five fish unlock your anniversary prize.
+// "Feed the cats": every right answer drops a fish in the bowl. Four fish unlock your anniversary prize.
 export const quiz = [
     {
-        q: 'Where did we have our akad?',
-        options: ['Balai Sarbini, Jakarta', 'Griya Joglo, Blitar', 'Jogja National Museum', 'Bubulak, Bogor'],
-        answer: 1,
+        q: "What is Irsyad's favorite food?",
+        options: ['Fried Rice', 'Geprek', 'Bubur ayam', 'None of the above'],
+        answer: 3,
+        correctNote: "You're right — Irsyad's favorite food is your cooking.",
     },
     {
-        q: 'What date did we get married?',
-        options: ['30 December 2023', '25 December 2023', '20 July 2024', '14 February 2023'],
-        answer: 1,
-    },
-    {
-        q: 'Whose show did we watch on 20 July 2024?',
-        options: ['GOAT', 'A Coldplay concert', 'A wayang show', 'A K-pop fan meet'],
-        answer: 0,
-    },
-    {
-        q: 'Whose wedding did we photobomb at the One Piece exhibition?',
-        options: ['Luffy and Hancock', 'Sanji and Pudding', 'Zoro and Tashigi', 'Big Mom and Kaido'],
-        answer: 1,
-    },
-    {
-        q: 'How many tickets were on your famous arcade roll?',
+        q: 'How many tickets did you win on your first arcade try that you wore as a mahkota?',
         options: ['50', '100', '150', '1,000'],
         answer: 2,
+        correctNote: 'Glad you remember this :)',
+    },
+    {
+        q: 'At which restaurant did I tell you I wanted to be serious and meet your parents?',
+        options: ['Shabu Hachi', 'Hachi Grill', 'Kintan Buffet', 'Sushi Hiro'],
+        answer: 0,
+        correctNote: "Sorry if it wasn't too memorable :( should've done it better.",
+    },
+    {
+        q: 'Which voucher did we always use for Yoshinoya during college?',
+        options: ['Traveloka', 'tiket.com', 'GoPay', 'Shopee'],
+        answer: 0,
+        correctNote: 'Bet you forgot :)',
     },
 ];
 
@@ -208,10 +203,3 @@ export const prizes = [
         pitch: 'A fresh racket for weekend rallies, dramatic serves, and inevitably beating Cad in straight sets.',
     },
 ];
-
-// The little film is rendered from /trailer. Drop your own at public/video/anniversary.mp4 to replace it.
-export const film = {
-    own: 'video/anniversary.mp4',
-    rendered: 'video/trailer.mp4',
-    poster: 'photos/walk.jpg',
-};

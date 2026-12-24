@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { WEDDING_DATE, CAD_WHATSAPP, names, hero, quiz, prizes, giftNote, film } from './content';
+import { WEDDING_DATE, CAD_WHATSAPP, names, hero, quiz, prizes, giftNote } from './content';
 import { PeekingCat, SittingCat, Rosette, Sparkle, PawTrail, Fish, Yarn } from './Ornaments';
-import { MeetTheCats, StoryTimeline, RunTrailLog, Moments, Catastrophes, Numbers, CatWalk, Finale, Lightbox, Tilt } from './Sections';
+import { MeetTheCats, LoveEnvelopes, RunTrailLog, Moments, Catastrophes, Numbers, CatWalk, Finale, Lightbox, Tilt } from './Sections';
 import PasscodeGate from './PasscodeGate';
 import PaperShader from './PaperShader';
 import { burst } from './confetti';
@@ -128,22 +128,32 @@ function Hero() {
 function FeedTheCats({ onOpen, onReplay, opened }) {
     const [step, setStep] = useState(opened ? quiz.length : 0);
     const [wrong, setWrong] = useState(null);
+    const [solved, setSolved] = useState(false);
     const [splash, setSplash] = useState(0);
     const done = step >= quiz.length;
+    const fishCount = done ? quiz.length : step + (solved ? 1 : 0);
 
     const pick = (i) => {
+        if (solved) return;
         if (i === quiz[step].answer) {
             setWrong(null);
-            setStep((s) => s + 1);
+            setSolved(true);
             setSplash((n) => n + 1);
         } else {
             setWrong(i);
         }
     };
 
+    const advance = () => {
+        setSolved(false);
+        setWrong(null);
+        setStep((s) => s + 1);
+    };
+
     const replay = () => {
         setStep(0);
         setWrong(null);
+        setSolved(false);
         setSplash(0);
         onReplay();
     };
@@ -160,14 +170,14 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
     };
 
     const current = quiz[step];
-    const mood = done ? 'Full and very happy' : step >= 3 ? 'Purring' : step >= 1 ? 'Interested' : 'Hungry';
+    const mood = done ? 'Full and very happy' : fishCount >= 3 ? 'Purring' : fishCount >= 1 ? 'Interested' : 'Hungry';
 
     return (
         <section className="feed" aria-labelledby="feed-title">
             <h2 id="feed-title" className="section-title">
                 Feed the cats
             </h2>
-            <p className="section-intro">Every right answer drops a fish in the bowl. Five fish and the cats will unlock your anniversary prize.</p>
+            <p className="section-intro">Every right answer drops a fish in the bowl. Four fish and the cats will unlock your anniversary prize.</p>
 
             <div className="feeder">
                 <div className="feeder-stage" aria-live="polite">
@@ -175,7 +185,7 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
                     <div className="bowl-wrap">
                         <div className="bowl-fish">
                             {quiz.map((_, i) => (
-                                <Fish key={i} className={i < step ? 'is-in' : 'is-empty'} />
+                                <Fish key={i} className={i < fishCount ? 'is-in' : 'is-empty'} />
                             ))}
                         </div>
                         <svg className="bowl" viewBox="0 0 200 72" aria-hidden="true">
@@ -192,7 +202,7 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
                             </g>
                         </svg>
                         <p className="feeder-mood">
-                            {step} of {quiz.length} fish. Mood: {mood}
+                            {fishCount} of {quiz.length} fish. Mood: {mood}
                         </p>
                     </div>
                     <SittingCat flip className={`feeder-cat ${splash ? 'is-happy' : ''}`} key={`r${splash}`} />
@@ -210,23 +220,34 @@ function FeedTheCats({ onOpen, onReplay, opened }) {
                         </p>
                         <p className="question-text">{current.q}</p>
                         <div className="options">
-                            {current.options.map((o, i) => (
-                                <button
-                                    key={o}
-                                    type="button"
-                                    className={`option ${wrong === i ? 'is-wrong' : ''}`}
-                                    onClick={() => pick(i)}
-                                    disabled={wrong === i}
-                                >
-                                    {o}
-                                    {wrong === i && <span className="option-note">The cats disagree. Try again.</span>}
-                                </button>
-                            ))}
+                            {current.options.map((o, i) => {
+                                const isCorrect = solved && i === current.answer;
+                                return (
+                                    <button
+                                        key={o}
+                                        type="button"
+                                        className={`option ${wrong === i ? 'is-wrong' : ''} ${isCorrect ? 'is-correct' : ''}`}
+                                        onClick={() => pick(i)}
+                                        disabled={wrong === i || solved}
+                                    >
+                                        {o}
+                                        {wrong === i && <span className="option-note">The cats disagree. Try again.</span>}
+                                    </button>
+                                );
+                            })}
                         </div>
+                        {solved && (
+                            <div className="quiz-reply" role="status" aria-live="polite">
+                                <p className="quiz-reply-text">{current.correctNote}</p>
+                                <button type="button" className="quiz-next-btn" onClick={advance}>
+                                    {step + 1 < quiz.length ? 'Next question →' : 'All 4 fish fed →'}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 ) : (
                     <div className="question done">
-                        <p className="question-text">Five fish. The cats are full and you know us by heart.</p>
+                        <p className="question-text">Four fish. The cats are full and you know us by heart.</p>
                         {!opened ? (
                             <button type="button" className="redeem" onClick={handleUnlockPrize}>
                                 Unlock your prize
@@ -268,7 +289,7 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
     };
 
     const waMessage = claimedPrize
-        ? `Happy 3rd anniversary Cad!! 🐱❤️ I fed the cats 5 fish and I'm claiming my anniversary gift: ${claimedPrize.title}! (Voucher #2512-03 🎁✨)`
+        ? `Happy 3rd anniversary Cad!! 🐱❤️ I fed the cats 4 fish and I'm claiming my anniversary gift: ${claimedPrize.title}! (Voucher #2512-03 🎁✨)`
         : '';
     const waUrl = CAD_WHATSAPP
         ? `https://wa.me/${CAD_WHATSAPP}?text=${encodeURIComponent(waMessage)}`
@@ -281,10 +302,10 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
             </h2>
             <p className="section-intro">
                 {!open
-                    ? 'Feed the cats five fish above to unwrap your 3rd-anniversary gift.'
+                    ? 'Feed the cats four fish above to unwrap your 3rd-anniversary gift.'
                     : claimedPrize
                       ? 'Your official voucher is stamped and ready to redeem.'
-                      : 'Choose one gear upgrade for our next run, trail, or match — Cad is buying.'}
+                      : 'A tiny plot twist before you unwrap…'}
             </p>
 
             {!open ? (
@@ -292,10 +313,24 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
                     <div className="gift-ribbon-v" aria-hidden="true" />
                     <div className="gift-ribbon-h" aria-hidden="true" />
                     <div className="gift-seal">3RD</div>
-                    <p>Wrapped up until the cats have had five fish.</p>
+                    <p>Wrapped up until the cats have had four fish.</p>
                 </div>
             ) : !claimedPrize ? (
                 <>
+                    <div className="scam-ticket">
+                        <div className="scam-stub" aria-hidden="true">
+                            <span className="scam-stub-kicker">Race Entry &middot; Solo</span>
+                            <strong className="scam-stub-title">Mangkunegarun</strong>
+                            <span className="scam-stamp">SCAMMED</span>
+                        </div>
+                        <div className="scam-copy">
+                            <p className="ticket-kind">Plot twist</p>
+                            <p>
+                                This was supposed to be a ticket to <strong>Mangkunegarun</strong>, but Cad got scammed. So instead, you can choose between these three — Cad is buying.
+                            </p>
+                        </div>
+                    </div>
+
                     <div className="prize-grid">
                         {prizes.map((p) => {
                             const selected = pendingId === p.id;
@@ -380,34 +415,6 @@ function PrizePicker({ open, shouldScroll, claimedId, onClaim, onChangePick }) {
     );
 }
 
-function Film({ onVideoPlay }) {
-    const [src, setSrc] = useState(null);
-    useEffect(() => {
-        const isVideo = (url) =>
-            fetch(url, { method: 'HEAD' })
-                .then((r) => r.ok && (r.headers.get('content-type') || '').startsWith('video'))
-                .catch(() => false);
-        isVideo(film.own).then((own) => (own ? setSrc(film.own) : isVideo(film.rendered).then((t) => setSrc(t ? film.rendered : false))));
-    }, []);
-
-    return (
-        <section className="film" aria-labelledby="film-title">
-            <h2 id="film-title" className="section-title">
-                A little film for you
-            </h2>
-            <div className="screen">
-                {src ? (
-                    <video src={src} poster={film.poster} controls playsInline preload="metadata" onPlay={onVideoPlay} />
-                ) : (
-                    <div className="screen-empty" style={{ backgroundImage: `url(${film.poster})` }}>
-                        <p>{src === null ? 'Loading the film' : 'Still in the edit. Showing soon.'}</p>
-                    </div>
-                )}
-            </div>
-        </section>
-    );
-}
-
 function MusicToggle({ playing, onToggle }) {
     const label = playing ? 'Pause our song' : 'Play our song';
     return (
@@ -428,14 +435,14 @@ function MusicToggle({ playing, onToggle }) {
 function AnniversaryPage() {
     const [opened, setOpened] = useState(() => {
         try {
-            return localStorage.getItem('nand-cad-prize-unlocked') === '1';
+            return localStorage.getItem('nand-cad-prize-unlocked-v2') === '1';
         } catch {
             return false;
         }
     });
     const [claimedId, setClaimedId] = useState(() => {
         try {
-            return localStorage.getItem('nand-cad-prize-pick') || '';
+            return localStorage.getItem('nand-cad-prize-pick-v2') || '';
         } catch {
             return '';
         }
@@ -446,6 +453,17 @@ function AnniversaryPage() {
     useEffect(() => {
         const t = setTimeout(() => ScrollTrigger.refresh(), 250);
         return () => clearTimeout(t);
+    }, []);
+
+    useEffect(() => {
+        if (!anniversaryInfo(new Date()).sameDay) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const t1 = setTimeout(() => burst({ x: 0.25, y: 0.35, count: 55, hearts: true }), 450);
+        const t2 = setTimeout(() => burst({ x: 0.75, y: 0.35, count: 55, hearts: true }), 900);
+        return () => {
+            clearTimeout(t1);
+            clearTimeout(t2);
+        };
     }, []);
 
     const audio = useMemo(() => {
@@ -466,32 +484,25 @@ function AnniversaryPage() {
         }
     };
 
-    const pauseMusic = () => {
-        if (playing) {
-            audio.pause();
-            setPlaying(false);
-        }
-    };
-
     const handleUnlockPrize = () => {
         setOpened(true);
         setJustOpened(true);
         try {
-            localStorage.setItem('nand-cad-prize-unlocked', '1');
+            localStorage.setItem('nand-cad-prize-unlocked-v2', '1');
         } catch {}
     };
 
     const handleClaimPrize = (id) => {
         setClaimedId(id);
         try {
-            localStorage.setItem('nand-cad-prize-pick', id);
+            localStorage.setItem('nand-cad-prize-pick-v2', id);
         } catch {}
     };
 
     const handleChangePick = () => {
         setClaimedId('');
         try {
-            localStorage.removeItem('nand-cad-prize-pick');
+            localStorage.removeItem('nand-cad-prize-pick-v2');
         } catch {}
     };
 
@@ -500,8 +511,8 @@ function AnniversaryPage() {
         setClaimedId('');
         setJustOpened(false);
         try {
-            localStorage.removeItem('nand-cad-prize-unlocked');
-            localStorage.removeItem('nand-cad-prize-pick');
+            localStorage.removeItem('nand-cad-prize-unlocked-v2');
+            localStorage.removeItem('nand-cad-prize-pick-v2');
         } catch {}
     };
 
@@ -516,7 +527,7 @@ function AnniversaryPage() {
                     <MeetTheCats />
                 </div>
                 <CatWalk tone="red" />
-                <StoryTimeline />
+                <LoveEnvelopes />
                 <PawTrail />
                 <RunTrailLog />
                 <PawTrail className="trail-right" />
@@ -533,8 +544,6 @@ function AnniversaryPage() {
                     onClaim={handleClaimPrize}
                     onChangePick={handleChangePick}
                 />
-                <PawTrail className="trail-right" />
-                <Film onVideoPlay={pauseMusic} />
             </main>
             <Finale her={names.her} him={names.him} />
             <MusicToggle playing={playing} onToggle={toggleMusic} />

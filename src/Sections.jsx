@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { cats, chapters, trailLog, moments, bloopers, findNand, numbers } from './content';
+import { cats, envelopes, trailLog, moments, bloopers, findNand, numbers } from './content';
 import { CatFace, PeekingCat, SittingCat, WalkingCat, Paw, Sparkle, Yarn } from './Ornaments';
 import { burst } from './confetti';
 
@@ -143,16 +143,7 @@ export function MeetTheCats() {
                         <div className="cat-card-text">
                             <h3>{c.name}</h3>
                             <p className="cat-breed">{c.breed}</p>
-                            <dl>
-                                <div>
-                                    <dt>Likes</dt>
-                                    <dd>{c.likes}</dd>
-                                </div>
-                                <div>
-                                    <dt>Dislikes</dt>
-                                    <dd>{c.dislikes}</dd>
-                                </div>
-                            </dl>
+                            <p className="cat-bio">{c.bio}</p>
                         </div>
                     </Tilt>
                 ))}
@@ -161,18 +152,21 @@ export function MeetTheCats() {
     );
 }
 
-// Editorial 3-year chapter timeline with GSAP scroll reveals.
-export function StoryTimeline() {
+// "Three little notes": interactive sealed paper-cut envelopes Nand taps to unfold.
+export function LoveEnvelopes() {
     const ref = useRef(null);
+    const [openIds, setOpenIds] = useState({});
+    const openedCount = Object.values(openIds).filter(Boolean).length;
+
     useLayoutEffect(() => {
         if (reduced()) return;
         const ctx = gsap.context(() => {
-            gsap.from('.chapter-card', {
+            gsap.from('.env-card', {
                 y: 36,
                 opacity: 0,
-                duration: 0.75,
+                duration: 0.7,
                 stagger: 0.14,
-                ease: 'power3.out',
+                ease: 'back.out(1.25)',
                 clearProps: 'transform,opacity',
                 scrollTrigger: {
                     trigger: ref.current,
@@ -184,29 +178,59 @@ export function StoryTimeline() {
         return () => ctx.revert();
     }, []);
 
+    const toggleEnvelope = (id, e) => {
+        const willOpen = !openIds[id];
+        setOpenIds((prev) => ({ ...prev, [id]: willOpen }));
+        if (willOpen && !reduced()) {
+            const r = e.currentTarget.getBoundingClientRect();
+            burst({
+                x: (r.left + r.width / 2) / window.innerWidth,
+                y: (r.top + r.height / 2) / window.innerHeight,
+                count: 24,
+                hearts: true,
+            });
+        }
+    };
+
     return (
-        <section ref={ref} className="story" aria-labelledby="story-title">
-            <h2 id="story-title" className="section-title">
-                Three chapters of us
+        <section ref={ref} className="envelopes-section" aria-labelledby="notes-title">
+            <h2 id="notes-title" className="section-title">
+                Three little notes
             </h2>
-            <p className="section-intro">How we went from one nervous afternoon in Blitar to three years of laughing on the same couch.</p>
-            <ol className="timeline">
-                {chapters.map((ch, i) => (
-                    <li key={ch.tag} className={`chapter-card ${i % 2 ? 'is-alt' : ''}`}>
-                        <div className="chapter-dot" aria-hidden="true" />
-                        <div className="chapter-thumb">
-                            <img src={ch.photo} alt={ch.alt} loading="lazy" />
-                        </div>
-                        <div className="chapter-body">
-                            <p className="chapter-meta">
-                                <span>{ch.tag}</span> &middot; {ch.date}
-                            </p>
-                            <h3>{ch.title}</h3>
-                            <p>{ch.text}</p>
-                        </div>
-                    </li>
-                ))}
-            </ol>
+            <p className="section-intro">Three sealed paper envelopes for three years of us. Tap each wax seal to open.</p>
+            <p className="envelopes-progress" aria-live="polite">
+                {openedCount === envelopes.length ? 'All 3 notes opened ♥' : `${openedCount} of ${envelopes.length} notes opened`}
+            </p>
+            <div className="envelopes-grid">
+                {envelopes.map((env) => {
+                    const isOpen = Boolean(openIds[env.id]);
+                    return (
+                        <article key={env.id} className={`env-card tone-${env.tone} ${isOpen ? 'is-open' : ''}`}>
+                            <button
+                                type="button"
+                                className="env-front"
+                                onClick={(e) => toggleEnvelope(env.id, e)}
+                                aria-expanded={isOpen}
+                            >
+                                <span className="env-flap" aria-hidden="true" />
+                                <span className="env-seal" aria-hidden="true">
+                                    {env.seal}
+                                </span>
+                                <span className="env-meta">{env.tag}</span>
+                                <strong className="env-prompt">{env.prompt}</strong>
+                                <span className="env-action">{isOpen ? 'Fold note' : 'Tap to open'}</span>
+                            </button>
+                            {isOpen && (
+                                <div className="env-letter">
+                                    <h3>{env.title}</h3>
+                                    <p>{env.body}</p>
+                                    <p className="env-sign">&mdash; {env.sign}</p>
+                                </div>
+                            )}
+                        </article>
+                    );
+                })}
+            </div>
         </section>
     );
 }
