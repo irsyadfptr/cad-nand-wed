@@ -532,6 +532,17 @@ export function Numbers({ days }) {
 }
 
 export function Finale({ her, him }) {
+    const popHearts = (e) => {
+        if (reduced()) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        burst({
+            x: (r.left + r.width / 2) / window.innerWidth,
+            y: (r.top + r.height / 2) / window.innerHeight,
+            count: 35,
+            hearts: true,
+        });
+    };
+
     return (
         <footer className="finale">
             <Sparkle className="fin-s1" />
@@ -557,6 +568,12 @@ export function Finale({ her, him }) {
                 <br />
                 Love, {him}
             </p>
+
+            <button type="button" className="finale-ps" onClick={popHearts}>
+                <span className="finale-ps-kicker">P.S.</span>
+                <strong className="finale-ps-q">Where is your present?</strong>
+                <span className="finale-ps-a">Lol. Just kidding. Happy Anniversary, sayang.</span>
+            </button>
         </footer>
     );
 }
