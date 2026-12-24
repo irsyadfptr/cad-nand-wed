@@ -7,7 +7,18 @@ export const names = { her: 'Nand', him: 'Cad' };
 export const hero = {
     cutout: 'cutouts/hero-cartoon.webp',
     kicker: 'Happy third anniversary',
-    line: 'Three years, one wedding, a thousand inside jokes and far too many cat videos sent at 2am.', // TODO: tweak
+    line: 'Three years, one wedding, a thousand inside jokes and far too many cat videos sent at 2am.',
+};
+
+// Virtual paper-cut flower interlude right after unlocking the passcode.
+export const flowerGift = {
+    img: 'art/flower-bouquet.webp',
+    alt: 'A layered paper-cut bouquet of white lilies, blush and crimson roses wrapped in cream paper with a champagne gold ribbon',
+    kicker: 'For You · 25 December 2026',
+    title: 'A bouquet for Nand',
+    note: "I'm sorry I couldn't hand you real flowers today with everything feeling so uncertain — I really, truly wanted to. Until I can put a real bouquet in your hands, here are these, made just for you.",
+    sign: 'Love, Cad',
+    cta: 'Accept flowers & continue →',
 };
 
 // "Meet the cats": the two of us, as cats.

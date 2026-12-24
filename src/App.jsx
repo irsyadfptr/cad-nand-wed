@@ -4,6 +4,7 @@ import { WEDDING_DATE, names, hero, quiz, prizes, giftNote } from './content';
 import { PeekingCat, SittingCat, Rosette, Sparkle, PawTrail, Fish, Yarn } from './Ornaments';
 import { MeetTheCats, LoveEnvelopes, RunTrailLog, Moments, Catastrophes, Numbers, CatWalk, Finale, Lightbox, Tilt } from './Sections';
 import PasscodeGate from './PasscodeGate';
+import FlowerGift from './FlowerGift';
 import PaperShader from './PaperShader';
 import { burst } from './confetti';
 import useParallax from './useParallax';
@@ -732,25 +733,24 @@ function AnniversaryPage() {
 }
 
 export default function App() {
-    const [unlocked, setUnlocked] = useState(() => {
-        try {
-            return sessionStorage.getItem('nand-cad-unlocked') === '1';
-        } catch {
-            return false;
-        }
-    });
+    const [stage, setStage] = useState('gate');
 
     const handleUnlock = () => {
-        setUnlocked(true);
-        try {
-            sessionStorage.setItem('nand-cad-unlocked', '1');
-        } catch {}
+        setStage('flower');
+        window.scrollTo(0, 0);
+    };
+
+    const handleContinue = () => {
+        setStage('page');
+        window.scrollTo(0, 0);
     };
 
     return (
         <>
             <PaperShader />
-            {unlocked ? <AnniversaryPage /> : <PasscodeGate onUnlock={handleUnlock} />}
+            {stage === 'gate' && <PasscodeGate onUnlock={handleUnlock} />}
+            {stage === 'flower' && <FlowerGift onContinue={handleContinue} />}
+            {stage === 'page' && <AnniversaryPage />}
         </>
     );
 }
