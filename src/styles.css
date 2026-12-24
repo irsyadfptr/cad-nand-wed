@@ -174,7 +174,7 @@ button {
     width: 54px;
     height: 62px;
     border-radius: 12px;
-    background: var(--paper);
+    background: #fffdf9;
     border: 2px solid rgba(43, 22, 34, 0.22);
     display: grid;
     place-items: center;

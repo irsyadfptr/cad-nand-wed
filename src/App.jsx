@@ -699,9 +699,7 @@ function AnniversaryPage() {
         <>
             <Hero />
             <main>
-                <div id="meet">
-                    <MeetTheCats />
-                </div>
+                <MeetTheCats />
                 <CatWalk tone="red" />
                 <LoveEnvelopes />
                 <PawTrail />

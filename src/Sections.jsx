@@ -128,7 +128,7 @@ export function MeetTheCats() {
     }, []);
 
     return (
-        <section ref={ref} className="meet" aria-labelledby="meet-title">
+        <section id="meet" ref={ref} className="meet" aria-labelledby="meet-title">
             <h2 id="meet-title" className="section-title">
                 Meet the cats
             </h2>
